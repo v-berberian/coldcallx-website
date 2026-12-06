@@ -70,6 +70,8 @@
         "featureList": [
           "Power dialing through the iPhone's own cellular line, no VoIP number",
           "Auto-call modes from manual one-tap to 0-second Rocket mode",
+          "One-Tap Dialing: tapping Call starts the call right away",
+          "Say What Happened: say how the call went and the outcome, follow-up time and note are filled in for you to check and save",
           "CSV and Google Sheets lead import with auto-mapped columns, and call notes written back to your sheet",
           "One-tap call outcomes (No Answer, Voicemail, Wrong Number, Callback, Interested, Not Interested) with notes and last-called tracking",
           "Automatic follow-ups: No Answer, Voicemail and Interested schedule the next attempt, with morning reminders",
@@ -86,7 +88,7 @@
         "@type": "WebPage",
         "@id": "https://coldcallx.app/real-estate#webpage",
         "url": "https://coldcallx.app/real-estate",
-        "dateModified": "2026-11-22",
+        "dateModified": "2026-12-06",
         "name": "Real Estate Power Dialer for iPhone | Cold Call X",
         "description": "A practical real estate power dialer comparison and iPhone workflow for agents working FSBO, expired, and seller lists.",
         "isPartOf": { "@id": "https://coldcallx.app/#website" },
@@ -177,6 +179,11 @@
             "@type": "Question",
             "name": "Should a solo agent use a power dialer or a predictive dialer?",
             "acceptedAnswer": { "@type": "Answer", "text": "A single-line power dialer fits most solo agents: one live conversation at a time, controlled pacing, and your own caller ID. Predictive and parallel dialers place simultaneous calls across multiple VoIP lines, which one iPhone line cannot do. Our power dialer vs parallel dialer guide explains how the two models differ." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a real estate dialer app log calls by voice?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Cold Call X (version 2.5 and later) you tap the Robot after a call and say how it went. Cold Call X fills in the outcome, the follow-up time and the note for you to check and save before you move to the next seller. What you say is turned into text on your iPhone, and the audio is not recorded, kept or sent. One-Tap Dialing, also since 2.5, starts the call as soon as you tap Call and brings you back to the lead when it ends." }
           }
         ]
       }
@@ -209,7 +216,7 @@
           <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=page-real-estate&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store">
             <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" class="h-12 w-auto">
           </a>
-          <p class="text-sm text-[var(--muted)]">4.7★ on the App Store (89 ratings, checked December 1, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
+          <p class="text-sm text-[var(--muted)]">4.7★ on the App Store (90 ratings, checked December 6, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
         </div>
       </div>
 
@@ -257,6 +264,8 @@
         <h2 class="text-2xl font-bold text-[var(--ink)] mb-4">The iPhone workflow for FSBOs and expireds</h2>
         <p class="text-[var(--muted)] leading-relaxed">Start with one clean list per campaign. Import a CSV or Google Sheet from your lead source, let columns auto-map, and keep an owner’s multiple numbers attached to one lead. Let Calling Hours hold each lead until it's daytime where they are, filter to uncalled before a session, and tap the call outcome after each conversation. That small amount of structure beats a giant spreadsheet where the callback promise disappears.</p>
         <p class="text-[var(--muted)] leading-relaxed mt-4">Cold Call X gives you Manual, Rocket, 5-second, 10-second, and randomized Timer modes. Rocket is useful when you are simply working through names; a short timer gives you a moment to read the property note or reset before the next call. After a conversation, add the asking price, condition, motivation, and next step while the details are fresh. If the seller asks for a callback, tap Callback and pick the time before moving on; you get an alert at that exact time.</p>
+        <p class="text-[var(--muted)] leading-relaxed mt-4" id="log-calls-by-voice"><strong class="text-[var(--ink)]">Call with one tap, log the call by voice (since version 2.5).</strong> Turn on One-Tap Dialing and tapping Call starts the call right away; when it ends, you're back on the lead. Then, instead of typing between sellers, tap the Robot and say how it went, for example &ldquo;she wants a call back Friday at 10, asking 450.&rdquo; Cold Call X fills in the outcome, the follow-up time and the note for you to check and save. What you say is turned into text on your iPhone; the audio is not recorded, kept or sent.</p>
+        <p class="text-[var(--muted)] leading-relaxed mt-4"><strong class="text-[var(--ink)]">Need referral partners or commercial prospects?</strong> <a class="underline" href="/call-list-app-iphone#find-businesses">Find businesses to call (beta)</a> builds a call list of local businesses with phone numbers: pick an industry, such as property managers, mortgage brokers, home builders or home inspectors, and an area. It is free while in beta. It finds businesses from published listings, not homeowners, so your FSBO, expired and skip-traced seller lists still come from your own source.</p>
         <div class="grid md:grid-cols-3 gap-5 mt-7"><div class="neo-glass rounded-3xl p-5"><h3 class="font-bold mb-2">Import</h3><p class="text-sm text-[var(--muted)]">CSV or Google Sheets, with large lists and multiple phone fields.</p></div><div class="neo-glass rounded-3xl p-5"><h3 class="font-bold mb-2">Dial</h3><p class="text-sm text-[var(--muted)]">Your iPhone, your carrier, your caller ID, one live conversation at a time.</p></div><div class="neo-glass rounded-3xl p-5"><h3 class="font-bold mb-2">Follow up</h3><p class="text-sm text-[var(--muted)]">Call outcomes, notes, text templates, and automatic follow-up reminders keep warm leads warm.</p></div></div>
       </div>
 
@@ -351,6 +360,10 @@
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Should a solo agent use a power dialer or a predictive dialer?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
           <p class="pt-4 text-[var(--muted)] leading-relaxed">A single-line power dialer fits most solo agents: one live conversation at a time, controlled pacing, and your own caller ID. Predictive and parallel dialers place simultaneous calls across multiple VoIP lines, which one iPhone line cannot do. <a class="underline" href="/blog/power-dialer-for-real-estate-agents">Our power dialer vs parallel dialer guide</a> explains how the two models differ.</p>
         </details>
+        <details class="neo-glass rounded-3xl px-6 py-5 group">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Can a real estate dialer app log calls by voice?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Yes. In Cold Call X (version 2.5 and later) you tap the Robot after a call and say how it went. Cold Call X fills in the outcome, the follow-up time and the note for you to check and save before you move to the next seller. What you say is turned into text on your iPhone, and the audio is not recorded, kept or sent. One-Tap Dialing, also since 2.5, starts the call as soon as you tap Call and brings you back to the lead when it ends.</p>
+        </details>
       </div>
 
       <!-- Guides -->
@@ -401,7 +414,7 @@
         <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=page-real-estate&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store" class="inline-flex items-center justify-center">
           <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" loading="lazy" class="h-12 sm:h-14 w-auto">
         </a>
-        <p class="text-sm text-[var(--muted)] mt-5">4.7★ on the App Store (89 ratings, checked December 1, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
+        <p class="text-sm text-[var(--muted)] mt-5">4.7★ on the App Store (90 ratings, checked December 6, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
       </div>
 
     </div>
