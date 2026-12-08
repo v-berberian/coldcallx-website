@@ -127,7 +127,7 @@
 
         <h2>Four ways to call a list of numbers on an iPhone</h2>
         <h3>1. Tap-to-call links</h3>
-        <p>Paste the numbers into an email to yourself and iOS turns them into links you can tap to call. In Google Sheets, a <code>HYPERLINK</code> formula with a <code>tel:</code> link does the same for a whole column. It's free, and it's fine for twenty calls. For two hundred, every call becomes find the row, tap, call, come back, type the note, and nothing reminds you who asked for a callback on Thursday.</p>
+        <p>Paste the numbers into an email to yourself and iOS turns them into links you can tap to call. Google Sheets is no shortcut: its <code>HYPERLINK</code> formula doesn't accept <code>tel:</code> links (<a href="https://support.google.com/docs/answer/3093313" rel="noopener" target="_blank">Google's documentation</a> lists the link types it allows), so a column of numbers there stays plain text. The email route is free, and it's fine for twenty calls. For two hundred, every call becomes find the row, tap, call, come back, type the note, and nothing reminds you who asked for a callback on Thursday. A <a href="/blog/google-sheets-dialer">power dialer for Google Sheets</a> calls down the same sheet and writes your notes back to it.</p>
         <h3>2. Favorites and Contacts</h3>
         <p>The Phone app's Favorites are one tap away, and they're the right tool for the ten people you call every week. For a lead list they're the wrong one: adding 300 prospects to Contacts buries your real contacts on every device your address book syncs to, and Contacts has no idea whom you've already called or what they said.</p>
         <h3>3. A Shortcuts loop</h3>
