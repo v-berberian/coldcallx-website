@@ -89,6 +89,8 @@
         "featureList": [
           "Power dialing through the iPhone's own cellular line, no VoIP number",
           "Auto-call modes from manual one-tap to 0-second Rocket mode",
+          "One-Tap Dialing: tapping Call starts the call right away",
+          "Say What Happened: say how the call went and the outcome, follow-up time and note are filled in for you to check and save",
           "CSV, Excel and Google Sheets lead import with auto-mapped columns, extra columns kept as custom lead fields, and call notes written back to your sheet",
           "One-tap call outcomes (No Answer, Voicemail, Wrong Number, Callback, Interested, Not Interested) with notes and last-called tracking",
           "Automatic follow-ups: No Answer, Voicemail and Interested schedule the next attempt, with morning reminders",
@@ -119,6 +121,11 @@
             "@type": "Question",
             "name": "Is there an auto dialer built into the iPhone?",
             "acceptedAnswer": { "@type": "Answer", "text": "No. iOS has a Phone app and a Contacts app, but nothing that takes a list of leads and works down it for you. You can dial a saved contact in one tap, but there is no built-in way to import a CSV, queue it, dial the next number automatically when a call ends, or log the outcome. That gap is what a power dialer app for iPhone fills." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I auto dial a list of numbers on an iPhone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The iPhone has no built-in way to do it, so you use a power dialer app. In Cold Call X you import the list from a CSV or Excel file or a Google Sheet, open it and tap Call. When each call ends, Cold Call X brings you back and dials the next lead at the pace you set, from a short countdown down to 0-second Rocket mode. With One-Tap Dialing turned on (version 2.5 and later), tapping Call starts the call right away. Calls go out one at a time, from your own number, through the iPhone’s Phone app; iOS doesn’t let any app place calls silently in the background." }
           },
           {
             "@type": "Question",
@@ -177,7 +184,7 @@
           <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=page-auto-dialer-iphone&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store">
             <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" class="h-12 w-auto">
           </a>
-          <p class="text-sm text-[var(--muted)]">4.7★ on the App Store (89 ratings, checked December 1, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
+          <p class="text-sm text-[var(--muted)]">4.7★ on the App Store (91 ratings, checked December 11, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
         </div>
       </div>
 
@@ -214,14 +221,15 @@
       <div class="section-card p-6 lg:p-12 mb-8">
         <h2 class="text-2xl font-bold text-[var(--ink)] mb-4">How the dialer works, start to finish</h2>
         <div class="space-y-4 text-[var(--muted)] leading-relaxed">
-          <p><strong class="text-[var(--ink)]">1. Import the list.</strong> Bring in a CSV or Excel file from wherever your leads live, a list provider, a skip trace, an export from your CRM, or connect a Google Sheet directly and pull the rows in. Columns like name, phone, email, and notes auto-map, so a list is usually dialable within a minute of opening the app. Since version 2.2, the columns that don't map stay on each lead as custom fields, such as {company} or {property_address}, and fill in your call script and text and email templates for every lead. Leads with several numbers stay one lead instead of splintering into duplicate rows.</p>
-          <p><strong class="text-[var(--ink)]">2. Power dial down it.</strong> Open the list and tap once. Cold Call X dials through the iPhone's phone app, and when the call ends it brings you straight back and queues the next lead. You set the pace: a countdown that leaves you a few seconds to breathe and write, or 0-second Rocket mode when you're warm and want the next ring immediately.</p>
+          <p><strong class="text-[var(--ink)]">1. Import the list.</strong> Bring in a CSV or Excel file from wherever your leads live, a list provider, a skip trace, an export from your CRM, or <a href="/blog/google-sheets-dialer" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">connect a Google Sheet and dial it from your iPhone</a>. Columns like name, phone, email, and notes auto-map, so a list is usually dialable within a minute of opening the app. Since version 2.2, the columns that don't map stay on each lead as custom fields, such as {company} or {property_address}, and fill in your call script and text and email templates for every lead. Leads with several numbers stay one lead instead of splintering into duplicate rows.</p>
+          <p><strong class="text-[var(--ink)]">2. Power dial down it.</strong> Open the list and tap once. Cold Call X dials through the iPhone's phone app, and when the call ends it brings you straight back and queues the next lead. You set the pace: a countdown that leaves you a few seconds to breathe and write, or 0-second Rocket mode when you're warm and want the next ring immediately. Since version 2.5 you can also turn on One-Tap Dialing: tapping Call starts the call right away, and when it ends you're back on the lead.</p>
           <p><strong class="text-[var(--ink)]">3. Tap the outcome.</strong> No Answer, Voicemail, Wrong Number, Callback, Interested or Not Interested, one tap as you hang up. No Answer, Voicemail and Interested schedule the next attempt for you and a booked callback lands at the time you set, so the second pass through a list is never a guessing game.</p>
-          <p><strong class="text-[var(--ink)]">4. Take the note before it evaporates.</strong> Notes attach to the lead, not to a scratchpad you'll never find again, the objection you heard, the renewal date, the name of the person who actually decides. The last-called date is tracked for you.</p>
+          <p><strong class="text-[var(--ink)]">4. Take the note before it evaporates.</strong> Notes attach to the lead, not to a scratchpad you'll never find again, the objection you heard, the renewal date, the name of the person who actually decides. The last-called date is tracked for you. Since version 2.5 you don't have to type it: tap the Robot and say how the call went, and Cold Call X fills in the outcome, the follow-up time and the note for you to check and save. What you say is turned into text on your iPhone; the audio is not recorded, kept or sent.</p>
           <p><strong class="text-[var(--ink)]">5. Schedule the callback.</strong> "Call me Thursday after four" becomes a Callback for that day and time before you hang up, with an exact-time reminder and, if you want it, an event in your calendar. Follow up in one tap with a text, WhatsApp message, or email built from your own templates.</p>
           <p><strong class="text-[var(--ink)]">6. Dial the right leads at the right hour.</strong> Calling Hours only dials a lead during their own daytime, so you're not catching someone at dinner three states away; filter to uncalled leads to keep the pipeline moving, or shuffle the order when a stale list needs a fresh angle. Keep separate lists for separate campaigns and pin the ones you work daily.</p>
         </div>
         <p class="text-[var(--muted)] leading-relaxed mt-4">Lists, notes, call outcomes, and call history are stored on your iPhone, no account required, and they never reach Cold Call X servers. The optional Google Sheets, HubSpot, and Salesforce connections go directly between your iPhone and your own account. See the <a href="/privacy">Privacy Policy</a> for details.</p>
+        <p class="text-[var(--muted)] leading-relaxed mt-4">No list yet? The <a href="/call-list-app-iphone" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">app for calling a list of phone numbers on iPhone</a> page shows Find businesses to call (beta): pick an industry and an area and get a ready-made list of local businesses with phone numbers. It is free while in beta.</p>
       </div>
 
       <!-- Free intent -->
@@ -329,6 +337,10 @@
           <p class="pt-4 text-[var(--muted)] leading-relaxed">No. iOS has a Phone app and a Contacts app, but <a href="/blog/call-a-list-of-numbers-on-iphone">nothing that takes a list of leads and works down it for you</a>. You can dial a saved contact in one tap, but there is no built-in way to import a CSV, queue it, dial the next number automatically when a call ends, or log the outcome. That gap is what a power dialer app for iPhone fills.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">How do I auto dial a list of numbers on an iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">The iPhone has no built-in way to do it, so you use a power dialer app. In Cold Call X you import the list from a CSV or Excel file or a Google Sheet, open it and tap Call. When each call ends, Cold Call X brings you back and dials the next lead at the pace you set, from a short countdown down to 0-second Rocket mode. With One-Tap Dialing turned on (version 2.5 and later), tapping Call starts the call right away. Calls go out one at a time, from your own number, through the iPhone&rsquo;s Phone app; iOS doesn&rsquo;t let any app place calls silently in the background.</p>
+        </details>
+        <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Will it dial automatically without me pressing anything?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
           <p class="pt-4 text-[var(--muted)] leading-relaxed">Close, and here is the honest limit. iOS does not let a third-party app place calls silently in the background, every call is placed through the system phone app, and you stay in control of the session. What Cold Call X automates is everything around the call: it queues the list, dials the next lead when the previous call ends, and lets you set the pace, from a countdown that gives you a few seconds to finish a note down to 0-second Rocket mode. You never look up, copy, or type a number. What it does not do is dial several people at once from a server and connect you only to whoever answers; that is a predictive dialer, and it requires cloud telephony.</p>
         </details>
@@ -357,7 +369,7 @@
         <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=page-auto-dialer-iphone&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store" class="inline-flex items-center justify-center">
           <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" loading="lazy" class="h-12 sm:h-14 w-auto">
         </a>
-        <p class="text-sm text-[var(--muted)] mt-5">4.7★ on the App Store (89 ratings, checked December 1, 2026) &middot; $19.99 one-time &middot; No subscription</p>
+        <p class="text-sm text-[var(--muted)] mt-5">4.7★ on the App Store (91 ratings, checked December 11, 2026) &middot; $19.99 one-time &middot; No subscription</p>
       </div>
 
     </div>
