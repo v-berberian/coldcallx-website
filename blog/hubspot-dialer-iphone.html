@@ -52,7 +52,7 @@
         "description": "How to power dial HubSpot contacts from an iPhone on your own number, and what syncs back to HubSpot.",
         "image": "https://coldcallx.app/logo.png",
         "datePublished": "2026-09-25",
-        "dateModified": "2026-11-29",
+        "dateModified": "2026-12-15",
         "author":{"@type":"Person","name":"Vadym Berberian"},
         "publisher": { "@id": "https://coldcallx.app/#organization" },
         "mainEntityOfPage": "https://coldcallx.app/blog/hubspot-dialer-iphone",
@@ -88,7 +88,7 @@
           {
             "@type": "Question",
             "name": "What does Cold Call X write back to HubSpot?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Only what you do in the app: each call outcome is logged on the contact as a call with that outcome, the notes you type are saved as notes on the contact, and the contact's lead status can move between HubSpot's standard statuses (never over a status a person set, and you can turn this off). Nothing else in your HubSpot account is read or changed." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Only what you do in the app: each call outcome is logged on the contact as a call with that outcome, the notes you save are added as notes on the contact, and the contact's lead status can move between HubSpot's standard statuses (never over a status a person set, and you can turn this off). Nothing else in your HubSpot account is read or changed." }
           },
           {
             "@type": "Question",
@@ -130,7 +130,7 @@
       <a href="/blog/" class="inline-flex items-center gap-2 text-[var(--muted)] hover:text-[var(--ink)] transition-colors mb-8 text-sm font-semibold">← All guides</a>
 
       <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.05] mb-4">HubSpot dialer for iPhone: power dial your contacts and log every outcome</h1>
-      <p class="text-[var(--muted)] text-sm mb-10">By Vadym Berberian &middot; Cold Call X &middot; Updated November 2026 &middot; 8 min read</p>
+      <p class="text-[var(--muted)] text-sm mb-10">By Vadym Berberian &middot; Cold Call X &middot; Updated December 2026 &middot; 8 min read</p>
 
       <article class="article article-card p-7 sm:p-10">
         <p class="text-lg">Your contacts are in HubSpot. Your calls happen on your iPhone. Getting the two to meet usually means renting a cloud dialer seat and a VoIP number, or tapping numbers one by one and logging calls later from memory. <strong>Cold Call X connects to HubSpot directly</strong>: it imports your contacts, dials through them from your own number, and writes every outcome and note back to the contact.</p>
@@ -160,7 +160,7 @@
               <tr><th scope="row">HubSpot &rarr; iPhone</th><td>Notes</td><td>Notes written on the contact in HubSpot show in the app</td></tr>
               <tr><th scope="row">iPhone &rarr; HubSpot</th><td>Call outcome</td><td>Logged on the contact as a call with the outcome you chose, from your portal's own call outcomes (including ones your admin added)</td></tr>
               <tr><th scope="row">iPhone &rarr; HubSpot</th><td>Lead status</td><td>Can move between HubSpot's standard statuses, never over a status a person set; you can turn it off</td></tr>
-              <tr><th scope="row">iPhone &rarr; HubSpot</th><td>Notes</td><td>Notes you type on a contact are saved as notes on that contact</td></tr>
+              <tr><th scope="row">iPhone &rarr; HubSpot</th><td>Notes</td><td>Notes you save on a contact, typed or spoken, become notes on that contact</td></tr>
               <tr><th scope="row">Neither way</th><td>Everything else</td><td>Deals, tickets, emails, sequences and other properties are not read or changed</td></tr>
             </tbody>
           </table>
@@ -172,8 +172,9 @@
           <li><strong>Get Cold Call X</strong> on your iPhone from the App Store.</li>
           <li><strong>Choose HubSpot as the import source</strong> and sign in with your HubSpot account. You approve the connection on HubSpot's own screen.</li>
           <li><strong>Pick who to call</strong>: all contacts, your assigned contacts, or a HubSpot list. A list is the easiest way to control a calling block: build the segment in HubSpot, import it on the phone.</li>
-          <li><strong>Start dialing.</strong> Calls go out through the iPhone's own phone app, from your own number, so prospects see a normal mobile number rather than an unknown VoIP line. Calling Hours only dials leads during their own daytime.</li>
+          <li><strong>Start dialing.</strong> Calls go out through the iPhone's own phone app, from your own number, so prospects see a normal mobile number rather than an unknown VoIP line. Since version 2.5 you can turn on One-Tap Dialing, so tapping Call starts the call right away and you come back to the contact when it ends. Calling Hours only dials leads during their own daytime.</li>
           <li><strong>Tap the outcome and add a note</strong> before the next call. The outcome and note go to HubSpot; the next attempt goes on your Follow-ups list.</li>
+          <li id="log-hubspot-calls-by-voice"><strong>Or say it instead of typing</strong> (since 2.5). Tap the Robot after a call and say how it went. Cold Call X fills in one of your portal's own call outcomes, the follow-up time and the note. Nothing goes to HubSpot until you check it and save; then the outcome and note are logged on the contact like any you tap or type. What you say is turned into text on your iPhone, and the audio is not recorded, kept or sent.</li>
           <li><strong>Pull down to refresh</strong> the list when the segment changes in HubSpot.</li>
         </ol>
         <p>New to the app? The <a href="/#tutorials">tutorials</a> show importing, mapping and calling in under a minute each, and the <a href="/auto-dialer-iphone">auto dialer for iPhone</a> guide covers the dialing modes.</p>
@@ -188,7 +189,7 @@
         <p>The full wording is in the <a href="/privacy">privacy policy</a>.</p>
 
         <h2 id="hubspot-built-in-calling">Does HubSpot have a built-in power dialer?</h2>
-        <p>Yes. HubSpot offers a built-in power dialer in the browser, distinct from its mobile calling workflow. The facts, from HubSpot's own documentation (checked October 23, 2026):</p>
+        <p>Yes. HubSpot offers a built-in power dialer in the browser, distinct from its mobile calling workflow. The facts, from HubSpot's own documentation (checked December 15, 2026):</p>
         <ul>
           <li><strong>Browser power dialing requires Sales Hub Enterprise and a HubSpot-provided number.</strong> You select contacts for a queue, set wrap-up time, and log notes and outcomes between calls (<a href="https://knowledge.hubspot.com/calling/use-the-sales-power?content_language=English" rel="noopener" target="_blank">HubSpot: use the sales power dialer</a>).</li>
           <li><strong>Mobile calling is a separate workflow.</strong> HubSpot documents opening a record, task or search result and tapping the call icon for each call (<a href="https://knowledge.hubspot.com/calling/make-calls-from-the-hubspot-mobile-app" rel="noopener" target="_blank">HubSpot: make calls from the mobile app</a>).</li>
@@ -246,7 +247,7 @@
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">What does Cold Call X write back to HubSpot?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
-          <p class="pt-4 text-[var(--muted)] leading-relaxed">Only what you do in the app: each call outcome is logged on the contact as a call with that outcome, the notes you type are saved as notes on the contact, and the contact's lead status can move between HubSpot's standard statuses (never over a status a person set, and you can turn this off). Nothing else in your HubSpot account is read or changed.</p>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Only what you do in the app: each call outcome is logged on the contact as a call with that outcome, the notes you save are added as notes on the contact, and the contact's lead status can move between HubSpot's standard statuses (never over a status a person set, and you can turn this off). Nothing else in your HubSpot account is read or changed.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group" id="crm-call-dispositions">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Can I log call dispositions to my CRM from my iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
@@ -265,7 +266,7 @@
       <!-- CTA -->
       <div class="article-card p-8 lg:p-12 text-center mt-12">
         <h2 class="text-3xl font-black tracking-tight mb-4">Call your HubSpot contacts from your own number</h2>
-        <p class="text-lg text-[var(--muted)] font-light max-w-2xl mx-auto leading-relaxed mb-7">Import from HubSpot, dial from your iPhone, and log every outcome and note back to the contact. 4.7★ on the App Store (89 ratings, checked December 1, 2026).</p>
+        <p class="text-lg text-[var(--muted)] font-light max-w-2xl mx-auto leading-relaxed mb-7">Import from HubSpot, dial from your iPhone, and log every outcome and note back to the contact. 4.7★ on the App Store (92 ratings, checked December 15, 2026).</p>
         <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=blog-hubspot-dialer-iphone&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store" class="inline-flex items-center justify-center">
           <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" loading="lazy" class="h-12 sm:h-14 w-auto">
         </a>
