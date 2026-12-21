@@ -1,6 +1,6 @@
 # Privacy Policy – Cold Call X
 
-Effective November 26, 2026 · Version 2026-11-26
+Effective December 20, 2026 · Version 2026-12-20
 
 This Privacy Policy explains how Berberian Enterprises Inc. (“Cold Call X,” “we,” “us,” or “our”) handles information when you use Cold Call X.
 
@@ -20,7 +20,7 @@ The App keeps automatic daily backups of your on-device data so you can restore 
 
 ## Calls, texts, and email
 
-Calls are placed by your iPhone's Phone app through your carrier. Texts, WhatsApp messages, and emails are handed to the messaging or mail app you choose. The App does not carry, record, or store call audio or message content. To tell whether a call you placed connected, the App observes only what iOS reports on the device: that a call is in progress, and when it started and ended. It never receives the number, the other party, or any audio, and it does not read your call history. Your carrier and the apps you hand off to process that traffic under their own policies.
+Calls are placed by your iPhone's Phone app through your carrier. If you turn on One-Tap Dialing, the App hands the number to a shortcut you installed in Apple's Shortcuts app, which starts the same carrier call. If you choose to call from Google Voice, the App hands the number to a shortcut you installed, which starts the call in the Google Voice app under your own Google Voice account; Google then handles that call under its own terms and privacy policy, and the App receives nothing back from Google Voice. In both cases the only thing handed over is the phone number being called. Texts, WhatsApp messages, and emails are handed to the messaging or mail app you choose. The App does not carry, record, or store call audio or message content. To tell whether a call you placed connected, the App observes only what iOS reports on the device: that a call is in progress, and when it started and ended. It never receives the number, the other party, or any audio, and it does not read your call history. Your carrier and the apps you hand off to process that traffic under their own policies.
 
 ## Optional Google integration
 
