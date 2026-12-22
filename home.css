@@ -111,10 +111,7 @@ body.site--home { overflow-x: visible; } /* a sticky header needs an unclipped b
   transition: opacity 1.2s ease, transform 1.6s var(--ease);
 }
 /* The logged outcome lights the page the way it lights the card in the app. */
-.aura::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(50% 44% at 50% 50%, var(--tag, transparent), transparent); opacity: 0; transition: opacity 0.9s ease; }
 .is-live .aura { opacity: 0.72; transform: scale(1.06); }
-.is-logged .aura { opacity: 0.66; }
-.is-logged .aura::after { opacity: 0.85; }
 [data-tag="hot"] { --tag: rgb(244, 63, 94); --tag-ink: #be123c; }
 [data-tag="warm"] { --tag: rgb(245, 158, 11); --tag-ink: #b45309; }
 
@@ -187,7 +184,9 @@ body.site--home { overflow-x: visible; } /* a sticky header needs an unclipped b
 .ring circle + circle { stroke: #22b455; stroke-dasharray: 63; stroke-dashoffset: 63; transition: stroke-dashoffset 0.7s var(--ease); }
 
 .card { left: calc(var(--u) * 20); top: calc(var(--u) * 347); width: calc(var(--u) * 620); height: calc(var(--u) * 853); border-radius: calc(var(--u) * 42); background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 calc(var(--u) * 3) rgba(255, 255, 255, 0.5), 0 calc(var(--u) * 16) calc(var(--u) * 40) calc(var(--u) * -10) rgba(30, 40, 70, 0.25); transition: box-shadow 0.6s ease; }
-.is-logged .card { box-shadow: inset 0 0 0 calc(var(--u) * 3) rgba(255, 255, 255, 0.5), 0 0 calc(var(--u) * 70) calc(var(--u) * 4) color-mix(in srgb, var(--tag, rgb(90, 105, 150)) 46%, transparent); }
+/* A logged outcome colours the card and nothing else, as in the app: outline, glow and a soft wash. */
+.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, color-mix(in srgb, var(--tag) 21%, #fff) 80%, transparent); box-shadow: inset 0 0 0 calc(var(--u) * 4) color-mix(in srgb, var(--tag) 62%, transparent), 0 0 calc(var(--u) * 30) color-mix(in srgb, var(--tag) 38%, transparent), 0 0 calc(var(--u) * 64) color-mix(in srgb, var(--tag) 34%, transparent); opacity: 0; transition: opacity 0.55s ease; pointer-events: none; }
+.is-logged .card::before { opacity: 1; }
 .dot { border-radius: 50%; background: rgba(90, 105, 150, 0.12); color: #45526b; }
 .name { font-weight: 700; letter-spacing: -0.01em; }
 .outcome { border-radius: calc(var(--u) * 36); background: rgba(255, 255, 255, 0.72); font-weight: 500; transition: background-color 0.35s ease, color 0.35s ease; }

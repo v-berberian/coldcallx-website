@@ -47,7 +47,6 @@
     $("outcome").textContent = result;
     root.dataset.tag = leads[at][6];
     root.classList.add("is-logged");
-    body?.move("call", getComputedStyle(root).getPropertyValue("--tag").trim());
     made += 1;
     $("made").textContent = made;
     $("ring").style.strokeDashoffset = 63 - 63 * Math.min(1, made / 10);

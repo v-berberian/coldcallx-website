@@ -5,7 +5,7 @@
    Source of phone3d.js. Build: npx esbuild phone3d.src.js --bundle --minify
    --format=iife --target=safari16 --outfile=phone3d.js  (three@0.180.0) */
 import {
-  ACESFilmicToneMapping, BackSide, BoxGeometry, CanvasTexture, Color, CylinderGeometry, ExtrudeGeometry, Group, Mesh,
+  ACESFilmicToneMapping, BackSide, BoxGeometry, CanvasTexture, CylinderGeometry, ExtrudeGeometry, Group, Mesh,
   MeshBasicMaterial, MeshPhysicalMaterial, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, Shape,
   ShapeGeometry, SphereGeometry, SRGBColorSpace, TextureLoader, WebGLRenderer,
 } from "three";
@@ -61,10 +61,9 @@ const aurora = () => {
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
 };
 
-const STEEL = 0x74767d;
 const build = (markUrl) => {
   const phone = new Group();
-  const metal = new MeshPhysicalMaterial({ color: STEEL, metalness: 1, roughness: 0.2 });
+  const metal = new MeshPhysicalMaterial({ color: 0x74767d, metalness: 1, roughness: 0.2 });
   const dark = new MeshPhysicalMaterial({ color: 0x050608, metalness: 0, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 });
   const add = (g, m, x = 0, y = 0, z = 0, to = phone) => { const o = new Mesh(g, m); o.position.set(x, y, z); to.add(o); return o; };
   add(slab(W, H, R, D, 6), metal);
@@ -103,8 +102,7 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
   const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 100, 4000), { phone, metal, inked } = build(mark);
-  /* The metal gets white light only: it takes the colour of an outcome, and a
-     blue light on amber metal reads as green. */
+  /* White light only on the metal, so the frame stays neutral beside a coloured card. */
   const room = studio(renderer, true), plain = studio(renderer, false);
   scene.environment = room; scene.add(phone);
   /* envMapIntensity only applies to a material's own map */
@@ -116,7 +114,7 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
   /* Yaw, pitch and lift. The goal drifts toward the current pose and the phone
      follows it, critically damped: every move eases out of the one before, with
      no stop in between, no overshoot and no click into place. */
-  const at = [0, 0, 0], goal = [0, 0, 0], speed = [0, 0, 0], steel = new Color(STEEL), tint = new Color(STEEL);
+  const at = [0, 0, 0], goal = [0, 0, 0], speed = [0, 0, 0];
   const GLIDE = 4.2, ARRIVE = 3.6;
   let aim = POSES.rest, pace = GLIDE, facing = null, parked = false, seen = true, size = 1, stale = true, last = 0;
   const measure = () => {
@@ -154,7 +152,6 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
       stale = true;
     }
     if (facing && at[0] > -52) { const go = facing; facing = null; go(); }
-    if (Math.abs(metal.color.r - tint.r) + Math.abs(metal.color.g - tint.g) + Math.abs(metal.color.b - tint.b) > 0.003) { metal.color.lerp(tint, 1 - Math.exp(-dt * 5)); stale = true; }
     if (stale) { stale = false; pose(); }
   };
 
@@ -171,10 +168,8 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
        in the call pose; resolves while still moving, so the call joins it */
     park: () => { parked = true; [BACK, POSES.call[1], 0].forEach((v, i) => { at[i] = goal[i] = v; speed[i] = 0; }); pose(); },
     arrive: () => new Promise((go) => { parked = false; pace = ARRIVE; aim = POSES.call; facing = go; }),
-    /* the frame takes the colour of a logged outcome */
-    move: (name, colour) => {
+    move: (name) => {
       if (!calm && aim !== POSES[name]) { aim = POSES[name]; if (name === "rest") pace = GLIDE; }
-      tint.copy(steel); if (colour) tint.lerp(new Color(colour), 0.8);
     },
     pose: (yaw, pitch, lift = 0) => { parked = true; at.splice(0, 3, yaw, pitch, lift); pose(); },
     get yaw() { return at[0]; },
