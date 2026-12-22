@@ -9,6 +9,7 @@ Static marketing site for Cold Call X. Deployed to GitHub Pages on every push to
 | File | Role |
 |---|---|
 | `site.css` | The design system, hand-written. Every page loads it. Same ground, ink and type as the tutorial films: flat `#FAFAFC`, `#1D1D1F`, the system font. |
+| `menu.js` | On phones, tucks the floating menu away while you scroll down. Loaded by every page with the shared header. |
 | `home.css`, `home.js` | The homepage only: the glass header pill, the working phone in the hero and the tutorials screen. Loaded after `site.css`. |
 | `phone3d.js`, `phone-mark.png` | The 3D body behind the homepage phone (three.js, MIT, bundled). Source and build command: `scripts/phone3d.src.js`. Loads after the page; the flat phone stays if it cannot. |
 | `phone-screen.mp4`, `phone-screen.jpg` | What the homepage phone shows: a recording of the real app (2.6) with sample leads only, and its first frame. |

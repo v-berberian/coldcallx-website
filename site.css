@@ -4,8 +4,9 @@
 
    One look, taken from the tutorial films (video/DESIGN.md in this repo's
    video branch): a flat #FAFAFC ground, #1D1D1F ink, semibold type set
-   tight. The header Download button has an owner-selected gradient outline;
-   elsewhere, no gradients, no glass, no motion that is not feedback.
+   tight. The menu is the app's glass pill and its Download button has an
+   owner-selected gradient outline; elsewhere, no gradients, no glass, no
+   motion that is not feedback.
 
    Rules below that start with `.site` restyle the Tailwind markup on the
    long-form pages. The body class gives them the one extra step of
@@ -35,7 +36,7 @@ html {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 53px;
+  scroll-padding-top: 84px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -78,30 +79,45 @@ body.site {
 
 /* ------------------------------------------------------------------ nav */
 
+/* The menu is the app's own glass pill, the same one the homepage has
+   (home.css, .pill). It floats over the page; on phones menu.js tucks it
+   away while you read down. It wraps instead of overflowing when the text
+   is enlarged. */
 .nav {
   position: sticky;
-  top: 0;
+  top: 14px;
   z-index: 50;
-  background: rgba(250, 250, 252, 0.8);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--hairline);
+  width: fit-content;
+  max-width: calc(100% - 16px);
+  margin: 14px auto 0;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 14px 34px -18px rgba(0, 0, 0, 0.3);
 }
 
-.nav__inner {
+.nav .nav__inner,
+.nav__links .nav__cta { box-sizing: border-box; }
+
+.nav .nav__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 52px;
+  justify-content: center;
+  gap: 4px 26px;
+  width: auto;
+  min-height: 52px;
+  margin: 0;
+  padding: 8px 9px 8px 12px;
 }
 
 .nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.022em;
   text-decoration: none;
@@ -117,47 +133,33 @@ body.site {
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 26px;
   font-size: 14px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
 }
 
-.nav__links a {
-  color: var(--body);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
+.nav__links a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 
-.nav__links a:hover { color: var(--ink); }
-
+/* The gradient outline is owner-selected; only the corners follow the pill. */
 .nav__links .nav__cta {
-  padding: 5px 14px;
+  padding: 6px 16px;
   border: 1px solid transparent;
-  border-radius: 9px;
-  background: linear-gradient(#fafafc, #fafafc) padding-box,
-              linear-gradient(110deg, #29a9ec, #f3913a) border-box;
-  color: var(--ink);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.nav__links .nav__cta:hover,
-.nav__links .nav__cta:active {
-  color: var(--ink);
+  border-radius: 17px;
   background: linear-gradient(#fff, #fff) padding-box,
               linear-gradient(110deg, #29a9ec, #f3913a) border-box;
+  font-weight: 500;
 }
 
 .nav__links .nav__cta:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 9px;
+  border-radius: 17px;
 }
 
 @media (forced-colors: active) {
-  .nav__links .nav__cta,
-  .nav__links .nav__cta:hover,
-  .nav__links .nav__cta:active {
+  .nav { border: 1px solid CanvasText; }
+
+  .nav__links .nav__cta {
     background: Canvas;
     border-color: ButtonText;
     color: LinkText;
@@ -166,74 +168,24 @@ body.site {
   .nav__links .nav__cta:focus-visible { outline-color: Highlight; }
 }
 
-@media (max-width: 520px) {
-  .nav__links { gap: 18px; }
+@media (max-width: 860px) {
+  .nav { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .nav.is-away:not(:focus-within) { transform: translateY(calc(-100% - 32px)); }
 }
 
-/* Keep the Download button and its focus ring inside very narrow headers. */
-@media (max-width: 340px) {
-  /* The wrapped header is 94px tall; keep fragment headings below it. */
-  html { scroll-padding-top: 95px; }
-
-  .nav__inner {
-    height: auto;
-    min-height: 52px;
-    flex-wrap: wrap;
-    row-gap: 8px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
-  .nav__links {
-    max-width: 100%;
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .nav { transition: none; }
 }
 
-/* The agents guide keeps its primary links readable when the header
-   needs more than one row, without changing navigation on other pages. */
-.site--agents .nav__inner {
-  height: auto;
-  min-height: 52px;
-  flex-wrap: wrap;
-  row-gap: 8px;
-  padding-top: 12px;
-  padding-bottom: 12px;
+@media (max-width: 380px) {
+  .nav .nav__inner, .nav__links { column-gap: 16px; }
 }
 
-.site--agents .nav__brand,
-.site--agents .nav__links {
-  flex-shrink: 0;
-}
-
-.site--agents .nav__links {
-  max-width: 100%;
-  flex-wrap: wrap;
-  row-gap: 8px;
-}
-
-/* Only the opted-in buyer pages wrap navigation on narrow screens. */
-@media (max-width: 520px) {
-  .nav--wrap-mobile .nav__inner {
-    height: auto;
-    min-height: 52px;
-    flex-wrap: wrap;
-    row-gap: 8px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-
-  .nav--wrap-mobile .nav__brand,
-  .nav--wrap-mobile .nav__links {
-    flex-shrink: 0;
-  }
-
-  .nav--wrap-mobile .nav__links {
-    max-width: 100%;
-    flex-wrap: wrap;
-    row-gap: 8px;
-  }
+@media (max-width: 345px) {
+  .nav .nav__inner, .nav__links { column-gap: 11px; }
+  .nav__brand { font-size: 15px; }
+  .nav__links { font-size: 13px; }
+  .nav__links .nav__cta { padding: 6px 12px; }
 }
 
 /* ----------------------------------------------------------------- home */
@@ -1144,20 +1096,18 @@ body.site--read {
   background: var(--paper);
 }
 
-.site--read .nav { background: rgba(255, 255, 255, 0.82); }
-
 /* The wash behind the top of every page, fading into the paper. */
 .site--read main { position: relative; isolation: isolate; }
 .site--read main::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 620px;
+  inset: -66px 0 auto; /* up behind the floating menu */
+  height: 686px;
   z-index: -1;
   pointer-events: none;
   background: var(--wash);
-  -webkit-mask-image: linear-gradient(#000 35%, transparent);
-  mask-image: linear-gradient(#000 35%, transparent);
+  -webkit-mask-image: linear-gradient(#000 41%, transparent);
+  mask-image: linear-gradient(#000 41%, transparent);
 }
 
 /* Type. A serif for titles and section heads; the body stays in the system
