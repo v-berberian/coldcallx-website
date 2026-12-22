@@ -13,7 +13,7 @@
     ["TX (4:54 PM)", "Nadia Ferrante", "Kettle & Bay", "(512) 555-0163", "nadia@example.com", "Interested", "hot"],
   ];
   const root = document.body, card = $("card");
-  let at = 0, made = 0, busy = false, touched = false;
+  let at = 0, made = 0, busy = false, touched = false, body = null;
 
   const show = () => {
     const [where, name, firm, tel, mail] = leads[at];
@@ -23,6 +23,7 @@
   /* Never wait on an animation the browser has paused (a hidden tab, low power). */
   const run = (frames, options) => Promise.race([card.animate(frames, options).finished, wait(options.duration + 200)]).catch(() => {});
   const slide = async (dir) => {
+    body?.nudge(dir);
     if (!calm) await run([{ transform: "none", opacity: 1 }, { transform: `translateX(${-108 * dir}%)`, opacity: 0.4 }], { duration: 260, easing: "cubic-bezier(.5,0,.9,.4)" });
     at = (at + dir + leads.length) % leads.length;
     show();
@@ -33,6 +34,7 @@
     busy = true;
     root.classList.remove("is-ready");
     root.classList.add("is-live");
+    body?.move("call");
     const length = 41 + at * 17, t0 = performance.now(), talk = calm ? 250 : 2300;
     const tick = setInterval(() => {
       const s = Math.round(Math.min(1, (performance.now() - t0) / talk) * length);
@@ -46,10 +48,12 @@
     $("outcome").textContent = result;
     root.dataset.tag = leads[at][6];
     root.classList.add("is-logged");
+    body?.move("logged", getComputedStyle(root).getPropertyValue("--tag").trim());
     made += 1;
     $("made").textContent = made;
     $("ring").style.strokeDashoffset = 63 - 63 * Math.min(1, made / 10);
     await wait(1500);
+    body?.move("rest");
     await slide(1);
     if (touched) $("say").textContent = `${result}. Next lead: ${leads[at][1]}.`;
     root.classList.add("is-ready");
@@ -59,26 +63,26 @@
   $("dial").addEventListener("click", () => { touched = true; call(); });
   $("next").addEventListener("click", () => step(1));
   $("prev").addEventListener("click", () => step(-1));
-  /* The 3D body loads after everything else; without it the flat phone stays. */
+  /* The phone gets a 3D body (phone3d.js). It arrives with its back to you,
+     turns round once and places a call. If the body is slow or cannot load,
+     the flat phone appears instead and works the same. */
+  const device = document.querySelector(".device");
+  let shown = calm;
   const body3d = new Promise((ok, no) => {
-    const load = () => {
-      const s = document.createElement("script");
-      s.src = "/phone3d.js"; s.onload = ok; s.onerror = no;
-      document.head.append(s);
-    };
-    document.readyState === "complete" ? load() : addEventListener("load", load, { once: true });
-  }).then(() => phone3d(document.querySelector(".device"), { calm, mark: "/phone-mark.png" })).then((b) => (window.phoneBody = b)).catch(() => null);
-  /* One call plays by itself, then the phone waits for the visitor. */
+    const s = document.createElement("script");
+    s.src = "/phone3d.js"; s.onload = ok; s.onerror = no;
+    document.head.append(s);
+  }).then(() => phone3d(device, { calm, mark: "/phone-mark.png" })).then((b) => { if (!shown) b.park(); return (window.phoneBody = body = b); }).catch(() => null);
   if (!calm) new IntersectionObserver((seen, eye) => {
-    if (!seen[0].isIntersecting) return;
+    if (!seen.some((s) => s.isIntersecting)) return;
     eye.disconnect();
-    setTimeout(async () => {
-      /* The page is complete without the 3D body; it arrives after and turns once. */
-      const body = await Promise.race([body3d, wait(4000)]);
-      if (body && !touched) await body.spin();
-      setTimeout(() => { if (!touched) call(); }, body ? 500 : 700);
-    }, 400);
-  }, { threshold: 0.5 }).observe(document.querySelector(".device"));
+    Promise.race([body3d, wait(1900)]).then(async (b) => {
+      shown = true;
+      device.classList.add("is-in");
+      if (b) await b.arrive();
+      setTimeout(() => { if (!touched) call(); }, b ? 350 : 900);
+    });
+  }, { threshold: 0.25 }).observe(device);
 
   const nav = document.querySelector(".pill"), reelBox = $("tutorials");
   const dusk = () => { const r = reelBox.getBoundingClientRect(); nav.classList.toggle("is-night", r.top < 40 && r.bottom > 40); };
@@ -152,10 +156,15 @@
     frame.focus({ preventScroll: true });
   });
   mark(film);
+  /* Six films get someone calling; the rest are one press away. */
+  const FIRST = 6, more = document.querySelector(".reel__more");
+  reel.classList.add("is-short");
+  more.hidden = false;
+  more.addEventListener("click", () => { reel.classList.remove("is-short"); more.remove(); rows[FIRST].focus(); });
   /* Fetch the other stills only when the section is about to be seen. */
   new IntersectionObserver((seen, eye) => {
     if (!seen[0].isIntersecting) return;
     eye.disconnect();
-    rows.forEach((r) => still(r.dataset.video));
+    rows.slice(0, FIRST).forEach((r) => still(r.dataset.video));
   }, { rootMargin: "0px 0px -80px 0px" }).observe($("tutorials"));
 }

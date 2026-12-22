@@ -1,16 +1,19 @@
 /* phone3d.js: gives the homepage phone a body. Three.js draws the metal and
    glass; the screen stays the page's own live HTML, laid over the front with
    the same rotation, so its buttons keep working at an angle.
+   The calls move the phone; the visitor does not.
    Source of phone3d.js. Build: npx esbuild phone3d.src.js --bundle --minify
    --format=iife --target=safari16 --outfile=phone3d.js  (three@0.180.0) */
 import {
-  ACESFilmicToneMapping, BackSide, BoxGeometry, CanvasTexture, CylinderGeometry, ExtrudeGeometry, Group, Mesh,
+  ACESFilmicToneMapping, BackSide, BoxGeometry, CanvasTexture, Color, CylinderGeometry, ExtrudeGeometry, Group, Mesh,
   MeshBasicMaterial, MeshPhysicalMaterial, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, Shape,
   ShapeGeometry, SphereGeometry, SRGBColorSpace, TextureLoader, WebGLRenderer,
 } from "three";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 
-const W = 340, H = 706, D = 38, R = 54.8, EYE = 1500, REST = -20, TILT = 5;
+const W = 340, H = 706, D = 38, R = 54.8, EYE = 1500;
+/* yaw, pitch, lift toward the reader */
+const POSES = { rest: [-19, 4.5, 0], call: [-5, 1.5, 34], logged: [-13, 3, 14] }, BACK = -216;
 const rad = Math.PI / 180;
 
 const rounded = (w, h, r) => {
@@ -58,9 +61,10 @@ const aurora = () => {
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
 };
 
+const STEEL = 0x74767d;
 const build = (markUrl) => {
   const phone = new Group();
-  const metal = new MeshPhysicalMaterial({ color: 0x74767d, metalness: 1, roughness: 0.2 });
+  const metal = new MeshPhysicalMaterial({ color: STEEL, metalness: 1, roughness: 0.2 });
   const dark = new MeshPhysicalMaterial({ color: 0x050608, metalness: 0, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 });
   const add = (g, m, x = 0, y = 0, z = 0, to = phone) => { const o = new Mesh(g, m); o.position.set(x, y, z); to.add(o); return o; };
   add(slab(W, H, R, D, 6), metal);
@@ -87,19 +91,18 @@ const build = (markUrl) => {
   });
   add(new CylinderGeometry(7, 7, 1, 32), new MeshBasicMaterial({ color: 0xfff3dc }), cx + 38, cy + 44, 7, back).rotation.x = Math.PI / 2;
   add(new CylinderGeometry(6, 6, 1, 32), dark, cx + 38, cy - 44, 7, back).rotation.x = Math.PI / 2;
-  const mark = new TextureLoader().load(markUrl, () => (stale = true)); mark.colorSpace = SRGBColorSpace; mark.anisotropy = 8;
+  let mark;
+  const inked = new Promise((r) => { mark = new TextureLoader().load(markUrl, r, undefined, r); }); mark.colorSpace = SRGBColorSpace; mark.anisotropy = 8;
   add(new PlaneGeometry(88, 105), new MeshBasicMaterial({ map: mark, transparent: true, toneMapped: false }), 0, -18, 0.6, back);
-  return phone;
+  return { phone, metal, inked };
 };
-
-let stale = true;
 
 window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
   const bezel = device.querySelector(".bezel"), canvas = document.createElement("canvas");
   canvas.className = "body3d"; canvas.setAttribute("aria-hidden", "true");
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
-  const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 100, 4000), phone = build(mark);
+  const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 100, 4000), { phone, metal, inked } = build(mark);
   const room = studio(renderer);
   scene.environment = room; scene.add(phone);
   /* envMapIntensity only applies to a material's own map */
@@ -108,8 +111,9 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
   const glare = document.createElement("div"); glare.className = "glare"; glare.setAttribute("aria-hidden", "true"); bezel.querySelector(".screen").append(glare);
   bezel.before(cast, canvas);
 
-  /* yaw and pitch in degrees; aim is where the phone settles */
-  let yaw = 0, pitch = 0, aimYaw = 0, aimPitch = 0, home = 0, lean = 0, nod = 0, spin = null, held = null, seen = true, size = 1;
+  /* yaw, pitch and lift, each on its own spring toward the current pose */
+  const at = [0, 0, 0], speed = [0, 0, 0], steel = new Color(STEEL), tint = new Color(STEEL);
+  let aim = POSES.rest, turn = null, parked = false, seen = true, size = 1, stale = true, last = 0;
   const measure = () => {
     const w = device.clientWidth, h = w * H / W, cw = w * 1.7, ch = h * 1.2;
     size = w / W;
@@ -120,73 +124,52 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
     phone.scale.setScalar(size); stale = true;
   };
   const pose = () => {
-    const z = D * size / 2;
-    phone.position.z = -z;
+    const [yaw, pitch, lift] = at, z = D * size / 2, up = lift * size;
+    phone.position.z = up - z;
     phone.rotation.set(-pitch * rad, yaw * rad, 0); /* CSS counts pitch the other way */
-    const turn = `translateZ(${-z}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
-    bezel.style.transform = `${turn} translateZ(${z}px)`;
-    cast.style.transform = `translate(${-Math.sin(yaw * rad) * 14 * size}px, ${46 * size}px) ${turn} translateZ(${-z}px) scale(0.9, 0.94)`;
+    const spin = `translateZ(${up - z}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+    bezel.style.transform = `${spin} translateZ(${z}px)`;
+    cast.style.transform = `translate(${-Math.sin(yaw * rad) * 14 * size}px, ${(46 + lift * 0.5) * size}px) ${spin} translateZ(${-z}px) scale(0.9, 0.94)`;
     const facing = Math.cos(yaw * rad) * Math.cos(pitch * rad), side = Math.sin(yaw * rad);
     bezel.style.opacity = facing < 0 ? 0 : 1; /* not visibility: that would drop keyboard focus */
     glare.style.transform = `translateX(${side * 150}%)`;
     glare.style.opacity = Math.min(1, Math.abs(side) * 1.6).toFixed(3);
     renderer.render(scene, camera);
   };
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const ease = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
   const frame = (now) => {
     requestAnimationFrame(frame);
+    const dt = Math.min(0.034, (now - last) / 1000); last = now;
     if (!seen) return;
-    if (spin) {
-      const t = Math.min(1, (now - spin.from) / spin.ms);
-      yaw = spin.a + (spin.b - spin.a) * ease(t); pitch = spin.p + (TILT - spin.p) * ease(t); stale = true;
-      if (t === 1) { const done = spin.done; home = spin.b; yaw = home; spin = null; done(); }
-    } else if (!held) {
-      aimYaw = home + lean; aimPitch = TILT + nod;
-      const dy = aimYaw - yaw, dp = aimPitch - pitch;
-      if (Math.abs(dy) + Math.abs(dp) > 0.02) { yaw += dy * (calm ? 1 : 0.085); pitch += dp * (calm ? 1 : 0.085); stale = true; }
+    if (turn) {
+      const t = Math.min(1, Math.max(0, (now - turn.from) / turn.ms));
+      at[0] = BACK + (POSES.rest[0] - BACK) * ease(t); stale = true;
+      if (t === 1) { const { done } = turn; turn = null; done(); }
+    } else if (!parked) for (let i = 0; i < 3; i++) {
+      const gap = aim[i] - at[i];
+      if (Math.abs(gap) + Math.abs(speed[i]) < 0.01) continue;
+      if (calm) { at[i] = aim[i]; speed[i] = 0; } else { speed[i] += (gap * 52 - speed[i] * 11.5) * dt; at[i] += speed[i] * dt; }
+      stale = true;
     }
+    if (Math.abs(metal.color.r - tint.r) + Math.abs(metal.color.g - tint.g) + Math.abs(metal.color.b - tint.b) > 0.003) { metal.color.lerp(tint, 1 - Math.exp(-dt * 5)); stale = true; }
     if (stale) { stale = false; pose(); }
   };
 
   measure(); pose();
+  await Promise.race([inked, new Promise((r) => setTimeout(r, 600))]);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   device.classList.add("is-3d");
   new ResizeObserver(() => { measure(); }).observe(device);
   new IntersectionObserver((e) => { seen = e[0].isIntersecting; }).observe(device);
   requestAnimationFrame(frame);
 
-  /* the phone leans a little toward the pointer, so the metal catches light */
-  if (!calm && matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => {
-    lean = (e.clientX / innerWidth - 0.5) * 12; nod = -(e.clientY / innerHeight - 0.5) * 7;
-  }, { passive: true });
-
-  /* drag to spin; a sideways drag never eats a tap or a vertical scroll */
-  device.addEventListener("pointerdown", (e) => { if (e.button) return; held = { x: e.clientX, y: e.clientY, yaw, pitch, v: 0, last: e.clientX, t: e.timeStamp, moved: false }; });
-  addEventListener("pointermove", (e) => {
-    if (!held) return;
-    const dx = e.clientX - held.x;
-    if (!held.moved) { if (Math.abs(dx) < 6) return; held.moved = true; spin = null; held.yaw = yaw; held.x = e.clientX; device.classList.add("is-held"); device.setPointerCapture(e.pointerId); return; }
-    yaw = held.yaw + dx * 0.55; pitch = Math.max(-22, Math.min(22, held.pitch - (e.pointerType === "mouse" ? (e.clientY - held.y) * 0.12 : 0)));
-    held.v = 0.7 * held.v + 0.3 * ((e.clientX - held.last) / Math.max(1, e.timeStamp - held.t)); held.last = e.clientX; held.t = e.timeStamp; stale = true;
-  });
-  const drop = () => {
-    if (!held) return;
-    const h = held; held = null;
-    if (!h.moved) return;
-    device.classList.remove("is-held");
-    /* a flick carries on, then the phone settles on the nearest front */
-    home = Math.round((yaw + h.v * 260 - REST) / 360) * 360 + REST;
-    setTimeout(() => device.removeEventListener("click", mute, true), 0);
-  };
-  const mute = (e) => { e.stopPropagation(); e.preventDefault(); };
-  addEventListener("pointerup", (e) => { if (held?.moved) device.addEventListener("click", mute, true); drop(e); });
-  addEventListener("pointercancel", drop);
-
   return {
-    spin: (ms = 2600) => {
-      if (calm) { home = yaw = REST; pitch = TILT; stale = true; return Promise.resolve(); }
-      return new Promise((done) => { spin = { from: performance.now(), ms, a: yaw, b: Math.round((yaw - REST) / 360 + 1) * 360 + REST, p: pitch, done }; });
-    },
-    pose: (y, p) => { home = yaw = y; pitch = p; lean = nod = 0; pose(); },
+    /* wait with the back to the reader, then turn round once */
+    park: () => { parked = true; at.splice(0, 3, BACK, POSES.rest[1], 0); pose(); },
+    arrive: (ms = 2100) => new Promise((done) => { parked = false; turn = { from: performance.now() + 260, ms, done }; }),
+    /* the frame takes the colour of a logged outcome */
+    move: (name, colour) => { if (!calm) aim = POSES[name]; tint.copy(steel); if (colour) tint.lerp(new Color(colour), 0.8); },
+    nudge: (dir) => { if (!calm) speed[0] -= dir * 46; },
+    pose: (yaw, pitch, lift = 0) => { turn = null; parked = true; at.splice(0, 3, yaw, pitch, lift); pose(); },
   };
 };
