@@ -59,11 +59,25 @@
   $("dial").addEventListener("click", () => { touched = true; call(); });
   $("next").addEventListener("click", () => step(1));
   $("prev").addEventListener("click", () => step(-1));
+  /* The 3D body loads after everything else; without it the flat phone stays. */
+  const body3d = new Promise((ok, no) => {
+    const load = () => {
+      const s = document.createElement("script");
+      s.src = "/phone3d.js"; s.onload = ok; s.onerror = no;
+      document.head.append(s);
+    };
+    document.readyState === "complete" ? load() : addEventListener("load", load, { once: true });
+  }).then(() => phone3d(document.querySelector(".device"), { calm, mark: "/phone-mark.png" })).then((b) => (window.phoneBody = b)).catch(() => null);
   /* One call plays by itself, then the phone waits for the visitor. */
   if (!calm) new IntersectionObserver((seen, eye) => {
     if (!seen[0].isIntersecting) return;
     eye.disconnect();
-    setTimeout(() => { if (!touched) call(); }, 1200);
+    setTimeout(async () => {
+      /* The page is complete without the 3D body; it arrives after and turns once. */
+      const body = await Promise.race([body3d, wait(4000)]);
+      if (body && !touched) await body.spin();
+      setTimeout(() => { if (!touched) call(); }, body ? 500 : 700);
+    }, 400);
   }, { threshold: 0.5 }).observe(document.querySelector(".device"));
 
   const nav = document.querySelector(".pill"), reelBox = $("tutorials");
