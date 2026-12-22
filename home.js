@@ -1,89 +1,44 @@
 /* home.js: the homepage phone and the tutorials screen. The page reads the
-   same without it: the phone shows its first lead and the list links to YouTube. */
+   same without it: the phone shows a lead card and the list links to YouTube. */
 {
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 250) : ms));
 
-  /* ---- the phone: call, log the outcome, next lead ---- */
-  const leads = [
-    ["NY (9:58 AM)", "Tessa Lindqvist", "Harborline Supply Co", "(212) 555-0114", "tessa@example.com", "Interested", "hot"],
-    ["WA (2:53 PM)", "Dario Velasquez", "Bluecrest Roofing", "(206) 555-0128", "dario@example.com", "Callback", "warm"],
-    ["IL (4:53 PM)", "Miles Harlan", "Pinecrest Logistics", "(312) 555-0147", "miles@example.com", "Voicemail", ""],
-    ["TX (4:54 PM)", "Nadia Ferrante", "Kettle & Bay", "(512) 555-0163", "nadia@example.com", "Interested", "hot"],
-  ];
-  const root = document.body, card = $("card");
-  let at = 0, made = 0, busy = false, touched = false, body = null;
+  /* ---- the phone: a recording of the real app, played once ---- */
+  const root = document.body, device = document.querySelector(".device"), app = $("app"), knob = $("playback");
+  let body = null, shown = calm, stopped = calm, away = false;
 
-  const show = () => {
-    const [where, name, firm, tel, mail] = leads[at];
-    Object.entries({ where, name, firm, tel, mail, count: `${at + 2}/10`, outcome: "Call Outcome" }).forEach(([k, v]) => ($(k).textContent = v));
-    root.classList.remove("is-logged");
-  };
-  /* Never wait on an animation the browser has paused (a hidden tab, low power). */
-  const run = (frames, options) => Promise.race([card.animate(frames, options).finished, wait(options.duration + 200)]).catch(() => {});
-  const slide = async (dir) => {
-    if (!calm) await run([{ transform: "none", opacity: 1 }, { transform: `translateX(${-108 * dir}%)`, opacity: 0.4 }], { duration: 260, easing: "cubic-bezier(.5,0,.9,.4)" });
-    at = (at + dir + leads.length) % leads.length;
-    show();
-    if (!calm) await run([{ transform: `translateX(${108 * dir}%)`, opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" });
-  };
-  const call = async () => {
-    if (busy) return;
-    busy = true;
-    root.classList.remove("is-ready");
-    root.classList.add("is-live");
-    body?.move("call");
-    const length = 41 + at * 17, t0 = performance.now(), talk = calm ? 250 : 2300;
-    const tick = setInterval(() => {
-      const s = Math.round(Math.min(1, (performance.now() - t0) / talk) * length);
-      $("clock").textContent = `${(s / 60) | 0}:${String(s % 60).padStart(2, "0")}`;
-    }, 50);
-    await wait(talk);
-    clearInterval(tick);
-    root.classList.remove("is-live");
-    await wait(320);
-    const result = leads[at][5];
-    $("outcome").textContent = result;
-    root.dataset.tag = leads[at][6];
-    root.classList.add("is-logged");
-    made += 1;
-    $("made").textContent = made;
-    $("ring").style.strokeDashoffset = 63 - 63 * Math.min(1, made / 10);
-    await wait(1500);
-    body?.move("rest");
-    await slide(1);
-    if (touched) $("say").textContent = `${result}. Next lead: ${leads[at][1]}.`;
-    root.classList.add("is-ready");
-    busy = false;
-  };
-  const step = async (dir) => { if (busy) return; busy = true; touched = true; await slide(dir); busy = false; };
-  $("dial").addEventListener("click", () => { touched = true; call(); });
-  $("next").addEventListener("click", () => step(1));
-  $("prev").addEventListener("click", () => step(-1));
-  /* The phone gets a 3D body (phone3d.js). It arrives with its back to you,
-     comes round in one glide and the call connects while it is still moving. If the body is slow or cannot load,
-     the flat phone appears instead and works the same. */
-  const device = document.querySelector(".device");
-  let shown = calm;
+  const label = (state, text) => { knob.dataset.state = state; knob.setAttribute("aria-label", text); };
+  /* Low Power Mode and some browsers refuse autoplay: the button then offers it. */
+  const roll = () => app.play().catch(() => label("play", "Play the app recording"));
+  app.addEventListener("play", () => { root.classList.add("is-live"); body?.move("call"); label("pause", "Pause the app recording"); });
+  app.addEventListener("pause", () => { if (!app.ended) label("play", "Play the app recording"); });
+  app.addEventListener("ended", () => { root.classList.remove("is-live"); body?.move("rest"); label("replay", "Replay the app recording"); });
+  knob.hidden = false;
+  knob.addEventListener("click", () => { stopped = !app.paused; away = false; app.paused ? roll() : app.pause(); });
+
+  /* The phone gets a 3D body (phone3d.js). It arrives with its back to you and
+     comes round in one glide; the recording starts while it is still moving.
+     If the body is slow or cannot load, the flat phone appears and plays the same. */
   const body3d = new Promise((ok, no) => {
     const s = document.createElement("script");
     s.src = "/phone3d.js"; s.onload = ok; s.onerror = no;
     document.head.append(s);
   }).then(() => phone3d(device, { calm, mark: "/phone-mark.png" })).then((b) => { if (!shown) b.park(); return (window.phoneBody = body = b); }).catch(() => null);
-  /* On a small screen the call waits until its button can be seen. */
-  const inView = (el) => new Promise((go) => new IntersectionObserver((seen, eye) => {
-    if (seen.some((s) => s.isIntersecting)) { eye.disconnect(); go(); }
-  }, { threshold: 0.6 }).observe(el));
   if (!calm) new IntersectionObserver((seen, eye) => {
     if (!seen.some((s) => s.isIntersecting)) return;
     eye.disconnect();
     Promise.race([body3d, wait(1900)]).then(async (b) => {
       shown = true;
       device.classList.add("is-in");
-      await (b ? b.arrive() : wait(900));
-      await inView($("dial"));
-      if (!touched) call();
+      await (b ? b.arrive() : wait(700));
+      /* Plays only while at least half the phone is on screen, so nobody misses the start. */
+      new IntersectionObserver((seen) => {
+        const here = seen[seen.length - 1].intersectionRatio >= 0.5;
+        if (!here && !app.paused) { away = true; app.pause(); }
+        else if (here && !stopped && app.paused && !app.ended && (away || !app.currentTime)) { away = false; roll(); }
+      }, { threshold: [0, 0.5] }).observe(device.querySelector(".bezel"));
     });
   }, { threshold: 0.25 }).observe(device);
 

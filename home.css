@@ -1,13 +1,7 @@
 /* home.css: the homepage only, loaded after site.css. Tokens come from site.css.
-   The phone in the hero is drawn here, not a picture: it places one sample
-   call, logs the outcome and moves to the next lead (home.js). Colours of a
-   logged outcome are the app's own (rose, amber). Motion runs once and then
-   waits for the visitor; prefers-reduced-motion turns it off. */
-
-@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(/fonts/poppins-400.woff2) format("woff2"); }
-@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(/fonts/poppins-500.woff2) format("woff2"); }
-@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(/fonts/poppins-600.woff2) format("woff2"); }
-@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(/fonts/poppins-700.woff2) format("woff2"); }
+   The phone in the hero plays a recording of the real app inside a 3D body
+   (phone3d.js, home.js). Motion runs once and then waits for the visitor;
+   prefers-reduced-motion turns it off. */
 
 .site--home {
   --page: 70rem;
@@ -110,10 +104,7 @@ body.site--home { overflow-x: visible; } /* a sticky header needs an unclipped b
   opacity: 0.38;
   transition: opacity 1.2s ease, transform 1.6s var(--ease);
 }
-/* The logged outcome lights the page the way it lights the card in the app. */
 .is-live .aura { opacity: 0.72; transform: scale(1.06); }
-[data-tag="hot"] { --tag: rgb(244, 63, 94); --tag-ink: #be123c; }
-[data-tag="warm"] { --tag: rgb(245, 158, 11); --tag-ink: #b45309; }
 
 .bezel {
   --u: calc(100cqi / 720);
@@ -123,87 +114,15 @@ body.site--home { overflow-x: visible; } /* a sticky header needs an unclipped b
   border-radius: calc(var(--u) * 116);
   background: #1c1d1d;
   box-shadow: inset 0 0 0 calc(var(--u) * 3) #3a3b3b, inset 0 0 0 calc(var(--u) * 7) #101111, 0 calc(var(--u) * 80) calc(var(--u) * 140) calc(var(--u) * -60) rgba(0, 0, 0, 0.38);
-  font-family: Poppins, var(--font);
-  letter-spacing: 0;
-  color: #0b1020;
-  -webkit-user-select: none;
-  user-select: none;
 }
-.screen {
-  position: absolute;
-  inset: calc(var(--u) * 30);
-  overflow: hidden;
-  border-radius: calc(var(--u) * 87);
-  background:
-    radial-gradient(60% 26% at 92% 4%, #ffdcf9, transparent),
-    radial-gradient(52% 34% at 10% 22%, #d3e3ff, transparent),
-    radial-gradient(44% 26% at 60% 28%, #d2ccff, transparent),
-    radial-gradient(46% 32% at 100% 46%, #ffd8e2, transparent),
-    radial-gradient(48% 28% at 2% 52%, #fbe6d8, transparent),
-    radial-gradient(48% 24% at 46% 68%, #cde4c9, transparent),
-    radial-gradient(56% 24% at 58% 86%, #aeeee2, transparent),
-    #f1f2f5;
-}
-.screen > *, .card > * { position: absolute; }
-.screen svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.at { left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); display: grid; place-items: center; }
-.row { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 14); }
-.t { font-size: calc(var(--u) * var(--s)); line-height: 1; white-space: nowrap; }
-.glass { background: rgba(255, 255, 255, 0.34); box-shadow: inset 0 0 0 calc(var(--u) * 2) rgba(255, 255, 255, 0.55), 0 calc(var(--u) * 8) calc(var(--u) * 22) calc(var(--u) * -8) rgba(30, 40, 70, 0.22); border-radius: calc(var(--u) * var(--r)); }
-.soft { color: #3f4c63; }
-.dim { color: #7d879a; }
-
-.time { font: 600 calc(var(--u) * 29)/1 var(--font); color: #000; }
-.sig { transition: opacity 0.3s ease; }
-.is-live .sig { opacity: 0; }
-
-.island {
-  left: 50%;
-  top: calc(var(--u) * 18);
-  width: calc(var(--u) * 207);
-  height: calc(var(--u) * 61);
-  transform: translateX(-50%);
-  border-radius: calc(var(--u) * 40);
-  background: #000;
-  color: #34d764;
-  transition: width 0.55s var(--ease), height 0.55s var(--ease);
-}
-.is-live .island { width: calc(var(--u) * 316); height: calc(var(--u) * 66); }
-.island span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 20); opacity: 0; transition: opacity 0.18s ease; }
-.is-live .island span { opacity: 1; transition: opacity 0.3s ease 0.22s; }
-.island b { display: flex; align-items: center; gap: calc(var(--u) * 10); font: 600 calc(var(--u) * 26)/1 var(--font); font-variant-numeric: tabular-nums; }
-.island b svg { width: calc(var(--u) * 26); fill: currentColor; stroke: none; }
-.wave { display: flex; align-items: center; gap: calc(var(--u) * 5); height: calc(var(--u) * 30); }
-.wave i { width: calc(var(--u) * 5); height: 100%; border-radius: 9px; background: currentColor; transform: scaleY(0.25); }
-.is-live .wave i { animation: talk 0.62s ease-in-out infinite alternate; }
-.wave i:nth-child(2) { animation-delay: -0.4s; } .wave i:nth-child(3) { animation-delay: -0.15s; } .wave i:nth-child(4) { animation-delay: -0.55s; } .wave i:nth-child(5) { animation-delay: -0.28s; }
-@keyframes talk { to { transform: scaleY(1); } }
-
-.ring { transform: rotate(-90deg); width: calc(var(--u) * 46); height: calc(var(--u) * 46); }
-.ring circle { stroke-width: 3.4; stroke: rgba(80, 90, 120, 0.25); }
-.ring circle + circle { stroke: #22b455; stroke-dasharray: 63; stroke-dashoffset: 63; transition: stroke-dashoffset 0.7s var(--ease); }
-
-.card { left: calc(var(--u) * 20); top: calc(var(--u) * 347); width: calc(var(--u) * 620); height: calc(var(--u) * 853); border-radius: calc(var(--u) * 42); background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 calc(var(--u) * 3) rgba(255, 255, 255, 0.5), 0 calc(var(--u) * 16) calc(var(--u) * 40) calc(var(--u) * -10) rgba(30, 40, 70, 0.25); transition: box-shadow 0.6s ease; }
-/* A logged outcome colours the card and nothing else, as in the app: outline, glow and a soft wash. */
-.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, color-mix(in srgb, var(--tag) 21%, #fff) 80%, transparent); box-shadow: inset 0 0 0 calc(var(--u) * 4) color-mix(in srgb, var(--tag) 62%, transparent), 0 0 calc(var(--u) * 30) color-mix(in srgb, var(--tag) 38%, transparent), 0 0 calc(var(--u) * 64) color-mix(in srgb, var(--tag) 34%, transparent); opacity: 0; transition: opacity 0.55s ease; pointer-events: none; }
-.is-logged .card::before { opacity: 1; }
-.dot { border-radius: 50%; background: rgba(90, 105, 150, 0.12); color: #45526b; }
-.name { font-weight: 700; letter-spacing: -0.01em; }
-.outcome { border-radius: calc(var(--u) * 36); background: rgba(255, 255, 255, 0.72); font-weight: 500; transition: background-color 0.35s ease, color 0.35s ease; }
-.outcome svg { width: calc(var(--u) * 22); }
-.is-logged .outcome { background: color-mix(in srgb, var(--tag, #fff) 16%, rgba(255, 255, 255, 0.72)); box-shadow: inset 0 0 0 calc(var(--u) * 2.5) color-mix(in srgb, var(--tag, transparent) 45%, transparent); color: var(--tag-ink, #0b1020); }
-.tel { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; }
-.btn { padding: 0; border: 0; color: #fff; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; transition: transform 0.25s var(--ease), background 0.3s ease; }
-.btn svg { width: calc(var(--u) * 46); }
-.btn:active { transform: scale(0.93); }
-.sms { background: linear-gradient(135deg, #6cb8ff, #2f6bff); box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 26) calc(var(--u) * -4) rgba(20, 40, 90, 0.45); }
-.dial { background: linear-gradient(135deg, #55ff96, #13b34b); box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 26) calc(var(--u) * -4) rgba(10, 70, 40, 0.5); }
-.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 calc(var(--u) * 4) #1fc45a; opacity: 0; }
-.is-ready .dial::after { animation: ping 1.6s ease-out 3; }
-@keyframes ping { from { opacity: 0.7; transform: none; } to { opacity: 0; transform: scale(1.5); } }
-.step { padding: 0; border: 0; color: #0b1020; cursor: pointer; font-family: inherit; font-weight: 500; -webkit-tap-highlight-color: transparent; transition: transform 0.25s var(--ease); }
-.step:active { transform: scale(0.97); }
-.step svg { width: calc(var(--u) * 26); }
+.screen { position: absolute; inset: calc(var(--u) * 30); overflow: hidden; border-radius: calc(var(--u) * 87); background: #e9e4fb url(/phone-screen.jpg) center / cover; }
+.screen video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.playback { position: absolute; right: -58px; bottom: 6px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(29, 29, 31, 0.07); color: #55555c; cursor: pointer; transition: background-color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+.playback[hidden] { display: none; }
+.playback:hover { background: rgba(29, 29, 31, 0.12); }
+.playback svg { width: 20px; fill: currentColor; }
+.playback path { display: none; }
+.playback[data-state="play"] .i-play, .playback[data-state="pause"] .i-pause, .playback[data-state="replay"] .i-replay { display: block; }
 
 /* the body: phone3d.js draws metal and glass behind this same screen */
 /* The phone waits for its body, then turns to face you. If no script ever runs it, it fades in by itself. */
@@ -249,6 +168,7 @@ body.site--home { overflow-x: visible; } /* a sticky header needs an unclipped b
 .site--home main .close__title { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(44px, 6.4vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -0.048em; }
 
 @media (max-width: 860px) {
+  .playback { right: -50px; }
   .pill { transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
   .pill.is-away:not(:focus-within) { transform: translateY(-84px); }
   .close { padding-top: 104px; padding-bottom: 108px; }
