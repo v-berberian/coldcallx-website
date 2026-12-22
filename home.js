@@ -23,7 +23,6 @@
   /* Never wait on an animation the browser has paused (a hidden tab, low power). */
   const run = (frames, options) => Promise.race([card.animate(frames, options).finished, wait(options.duration + 200)]).catch(() => {});
   const slide = async (dir) => {
-    body?.nudge(dir);
     if (!calm) await run([{ transform: "none", opacity: 1 }, { transform: `translateX(${-108 * dir}%)`, opacity: 0.4 }], { duration: 260, easing: "cubic-bezier(.5,0,.9,.4)" });
     at = (at + dir + leads.length) % leads.length;
     show();
@@ -48,7 +47,7 @@
     $("outcome").textContent = result;
     root.dataset.tag = leads[at][6];
     root.classList.add("is-logged");
-    body?.move("logged", getComputedStyle(root).getPropertyValue("--tag").trim());
+    body?.move("call", getComputedStyle(root).getPropertyValue("--tag").trim());
     made += 1;
     $("made").textContent = made;
     $("ring").style.strokeDashoffset = 63 - 63 * Math.min(1, made / 10);
@@ -64,7 +63,7 @@
   $("next").addEventListener("click", () => step(1));
   $("prev").addEventListener("click", () => step(-1));
   /* The phone gets a 3D body (phone3d.js). It arrives with its back to you,
-     turns round once and places a call. If the body is slow or cannot load,
+     comes round in one glide and the call connects while it is still moving. If the body is slow or cannot load,
      the flat phone appears instead and works the same. */
   const device = document.querySelector(".device");
   let shown = calm;
@@ -79,8 +78,8 @@
     Promise.race([body3d, wait(1900)]).then(async (b) => {
       shown = true;
       device.classList.add("is-in");
-      if (b) await b.arrive();
-      setTimeout(() => { if (!touched) call(); }, b ? 350 : 900);
+      await (b ? b.arrive() : wait(900));
+      if (!touched) call();
     });
   }, { threshold: 0.25 }).observe(device);
 
@@ -156,15 +155,10 @@
     frame.focus({ preventScroll: true });
   });
   mark(film);
-  /* Six films get someone calling; the rest are one press away. */
-  const FIRST = 6, more = document.querySelector(".reel__more");
-  reel.classList.add("is-short");
-  more.hidden = false;
-  more.addEventListener("click", () => { reel.classList.remove("is-short"); more.remove(); rows[FIRST].focus(); });
   /* Fetch the other stills only when the section is about to be seen. */
   new IntersectionObserver((seen, eye) => {
     if (!seen[0].isIntersecting) return;
     eye.disconnect();
-    rows.slice(0, FIRST).forEach((r) => still(r.dataset.video));
+    rows.forEach((r) => still(r.dataset.video));
   }, { rootMargin: "0px 0px -80px 0px" }).observe($("tutorials"));
 }
