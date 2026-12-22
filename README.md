@@ -9,6 +9,8 @@ Static marketing site for Cold Call X. Deployed to GitHub Pages on every push to
 | File | Role |
 |---|---|
 | `site.css` | The design system, hand-written. Every page loads it. Same ground, ink and type as the tutorial films: flat `#FAFAFC`, `#1D1D1F`, the system font. |
+| `home.css`, `home.js` | The homepage only: the glass header pill, the working phone in the hero and the tutorials screen. Loaded after `site.css`. |
+| `fonts/` | Poppins (SIL OFL), used only inside the homepage phone because it is the app's own typeface. |
 | `styles.css` | Compiled Tailwind utilities that the long-form pages still use for layout. Rebuild it whenever you add a class to any page, or the class silently does nothing: `npx tailwindcss@3.4.17 --content "./*.html,./blog/*.html" -o styles.css -m` (then restore its three-line header comment). |
 
 Pages carry no inline `<style>` of their own; a component that needs styling
