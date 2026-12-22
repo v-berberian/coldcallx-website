@@ -30,9 +30,9 @@ const slab = (w, h, r, d, b) => {
   return toCreasedNormals(g, 0.7); /* round the bevel, or thin highlights break into dashes */
 };
 
-/* The room the metal reflects: a bright studio with one blue and one orange
-   light, the two colours of the icon. */
-const studio = (renderer, coloured) => {
+/* The room the phone reflects. White light only: a coloured light sweeping over
+   dark glass or metal reads as the phone changing colour. */
+const studio = (renderer) => {
   const room = new Scene(), light = (hex, k, w, h, x, y, z) => {
     const m = new MeshBasicMaterial({ color: hex }); m.color.multiplyScalar(k);
     const p = new Mesh(new PlaneGeometry(w, h), m); p.position.set(x, y, z); p.lookAt(0, 0, 0); room.add(p);
@@ -41,8 +41,6 @@ const studio = (renderer, coloured) => {
   light(0xffffff, 9, 22, 8, 0, 18, 4);
   light(0xffffff, 7, 4, 26, -15, 2, 10);
   light(0xffffff, 5, 3, 26, 16, 0, 8);
-  if (coloured) light(0x29a9ec, 9, 2.6, 26, -17, -1, -6);
-  if (coloured) light(0xf3913a, 8, 2.2, 26, 18, 1, -5);
   light(0xffffff, 2.2, 5, 26, 12.9, 0, -15.3); /* the edge you see when the phone is at rest */
   light(0xffffff, 3.5, 2, 26, -9, 0, 17);
   light(0xffffff, 3, 18, 6, 0, -17, 6);
@@ -78,9 +76,9 @@ const build = (markUrl) => {
   const glassShape = new ShapeGeometry(rounded(W - 9, H - 9, R - 4.5), 40), uv = glassShape.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / W + 0.5, uv.getY(i) / H + 0.5);
   const night = aurora();
-  add(glassShape, new MeshPhysicalMaterial({ map: night, emissive: 0xffffff, emissiveMap: night, emissiveIntensity: 0.42, metalness: 0.1, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.16, envMapIntensity: 0.32 }), 0, 0, 0.15, back);
+  add(glassShape, new MeshPhysicalMaterial({ map: night, emissive: 0xffffff, emissiveMap: night, emissiveIntensity: 0.42, metalness: 0.1, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.16, envMapIntensity: 0.16 }), 0, 0, 0.15, back);
   const cx = -W / 2 + 92, cy = H / 2 - 92;
-  add(slab(150, 150, 44, 9, 3), new MeshPhysicalMaterial({ color: 0x16171c, metalness: 0.25, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.4 }), cx, cy, 2.5, back);
+  add(slab(150, 150, 44, 9, 3), new MeshPhysicalMaterial({ color: 0x16171c, metalness: 0.25, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 0.22 }), cx, cy, 2.5, back);
   const barrel = new CylinderGeometry(29, 30, 9, 64), iris = new CylinderGeometry(24.5, 24.5, 1, 64), dome = new SphereGeometry(30, 40, 20, 0, Math.PI * 2, 0, 0.62);
   const lens = new MeshPhysicalMaterial({ color: 0x0b1230, metalness: 0.2, roughness: 0.04, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.8 });
   [[-33, 33], [-33, -33], [33, 0]].forEach(([x, y]) => {
@@ -93,7 +91,7 @@ const build = (markUrl) => {
   let mark;
   const inked = new Promise((r) => { mark = new TextureLoader().load(markUrl, r, undefined, r); }); mark.colorSpace = SRGBColorSpace; mark.anisotropy = 8;
   add(new PlaneGeometry(88, 105), new MeshBasicMaterial({ map: mark, transparent: true, toneMapped: false }), 0, -18, 0.6, back);
-  return { phone, metal, inked };
+  return { phone, inked };
 };
 
 window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
@@ -101,12 +99,11 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
   canvas.className = "body3d"; canvas.setAttribute("aria-hidden", "true");
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
-  const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 100, 4000), { phone, metal, inked } = build(mark);
-  /* White light only on the metal, so the frame stays neutral beside a coloured card. */
-  const room = studio(renderer, true), plain = studio(renderer, false);
+  const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 100, 4000), { phone, inked } = build(mark);
+  const room = studio(renderer);
   scene.environment = room; scene.add(phone);
   /* envMapIntensity only applies to a material's own map */
-  phone.traverse((o) => { if (o.material?.isMeshPhysicalMaterial) o.material.envMap = o.material === metal ? plain : room; });
+  phone.traverse((o) => { if (o.material?.isMeshPhysicalMaterial) o.material.envMap = room; });
   const cast = document.createElement("div"); cast.className = "cast"; cast.setAttribute("aria-hidden", "true");
   const glare = document.createElement("div"); glare.className = "glare"; glare.setAttribute("aria-hidden", "true"); bezel.querySelector(".screen").append(glare);
   bezel.before(cast, canvas);
@@ -115,7 +112,7 @@ window.phone3d = async (device, { calm = false, mark = "mark.png" } = {}) => {
      follows it, critically damped: every move eases out of the one before, with
      no stop in between, no overshoot and no click into place. */
   const at = [0, 0, 0], goal = [0, 0, 0], speed = [0, 0, 0];
-  const GLIDE = 4.2, ARRIVE = 3.6;
+  const GLIDE = 4.2, ARRIVE = 3;
   let aim = POSES.rest, pace = GLIDE, facing = null, parked = false, seen = true, size = 1, stale = true, last = 0;
   const measure = () => {
     const w = device.clientWidth, h = w * H / W, cw = w * 1.7, ch = h * 1.2;
