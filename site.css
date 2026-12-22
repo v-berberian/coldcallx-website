@@ -188,6 +188,25 @@ body.site {
   .nav__links .nav__cta { padding: 6px 12px; }
 }
 
+/* -------------------------------------------------------- between pages */
+
+/* Going from page to page feels like one place: the menu holds still while
+   the old page fades and the new one settles in under it. Browsers that do
+   not support this, and readers who prefer less motion, get a normal load. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+.nav,
+.pill { view-transition-name: menu; }
+
+::view-transition-old(root) { animation: page-out 0.13s ease-out both; }
+::view-transition-new(root) { animation: page-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.11s both; }
+::view-transition-group(menu) { z-index: 1; animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+
 /* ----------------------------------------------------------------- home */
 
 .hero {

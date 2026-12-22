@@ -45,9 +45,13 @@
   const nav = document.querySelector(".pill"), reelBox = $("tutorials");
   const dusk = () => { const r = reelBox.getBoundingClientRect(); nav.classList.toggle("is-night", r.top < 40 && r.bottom > 40); };
   /* On phones the menu steps aside while you read down and returns as soon as you scroll up. */
-  let was = scrollY;
+  /* Only a finger or a wheel counts: following a link to a section does not. */
+  let was = scrollY, byHand = false;
+  ["touchmove", "wheel"].forEach((type) => addEventListener(type, () => { byHand = true; }, { passive: true }));
+  addEventListener("click", () => { byHand = false; });
   const tuck = () => {
     const y = Math.max(0, scrollY), by = y - was;
+    if (!byHand) { was = y; return; }
     if (Math.abs(by) < 6) return;
     nav.classList.toggle("is-away", by > 0 && y > 90);
     was = y;
