@@ -33,7 +33,7 @@
 
 html {
   background: var(--bg);
-  color-scheme: light;
+  color-scheme: only light; /* light only, also where a browser would force pages dark */
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 84px;

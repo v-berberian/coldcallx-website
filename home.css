@@ -117,12 +117,10 @@ body.site--home { overflow-x: visible; } /* a sticky header needs an unclipped b
 }
 .screen { position: absolute; inset: calc(var(--u) * 30); overflow: hidden; border-radius: calc(var(--u) * 87); background: #e9e4fb url(/phone-screen.jpg) center / cover; }
 .screen video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.playback { position: absolute; right: -58px; bottom: 6px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(29, 29, 31, 0.07); color: #55555c; cursor: pointer; transition: background-color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+/* Off screen until a keyboard reaches it. */
+.playback { position: absolute; left: 50%; bottom: -56px; z-index: 2; padding: 10px 16px; border: 0; border-radius: 20px; background: #1d1d1f; color: #fff; font: inherit; font-size: 14px; white-space: nowrap; transform: translateX(-50%); }
 .playback[hidden] { display: none; }
-.playback:hover { background: rgba(29, 29, 31, 0.12); }
-.playback svg { width: 20px; fill: currentColor; }
-.playback path { display: none; }
-.playback[data-state="play"] .i-play, .playback[data-state="pause"] .i-pause, .playback[data-state="replay"] .i-replay { display: block; }
+.playback:not(:focus-visible) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 
 /* the body: phone3d.js draws metal and glass behind this same screen */
 /* The phone waits for its body, then turns to face you. If no script ever runs it, it fades in by itself. */
@@ -168,7 +166,6 @@ body.site--home { overflow-x: visible; } /* a sticky header needs an unclipped b
 .site--home main .close__title { margin: 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(44px, 6.4vw, 84px); font-weight: 600; line-height: 1; letter-spacing: -0.048em; }
 
 @media (max-width: 860px) {
-  .playback { right: -50px; }
   .pill { transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
   .pill.is-away:not(:focus-within) { transform: translateY(-84px); }
   .close { padding-top: 104px; padding-bottom: 108px; }

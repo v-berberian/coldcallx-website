@@ -9,12 +9,15 @@
   const root = document.body, device = document.querySelector(".device"), app = $("app"), knob = $("playback");
   let body = null, shown = calm, stopped = calm, away = false;
 
-  const label = (state, text) => { knob.dataset.state = state; knob.setAttribute("aria-label", text); };
-  /* Low Power Mode and some browsers refuse autoplay: the button then offers it. */
-  const roll = () => app.play().catch(() => label("play", "Play the app recording"));
-  app.addEventListener("play", () => { root.classList.add("is-live"); body?.move("call"); label("pause", "Pause the app recording"); });
-  app.addEventListener("pause", () => { if (!app.ended) label("play", "Play the app recording"); });
-  app.addEventListener("ended", () => { root.classList.remove("is-live"); body?.move("rest"); label("replay", "Replay the app recording"); });
+  /* No visible control (owner). It plays once, and again when you scroll away and
+     come back. If the browser refuses to start it (Low Power Mode), the next tap
+     anywhere does. The button is for keyboards and screen readers only: it
+     appears when it is reached with the Tab key. */
+  const label = () => { knob.textContent = app.paused ? "Play the app recording" : "Pause the app recording"; };
+  const roll = () => app.play().catch(() => addEventListener("click", () => { if (!stopped) app.play().catch(() => {}); }, { once: true }));
+  app.addEventListener("play", () => { root.classList.add("is-live"); body?.move("call"); label(); });
+  app.addEventListener("pause", label);
+  app.addEventListener("ended", () => { root.classList.remove("is-live"); body?.move("rest"); });
   knob.hidden = false;
   knob.addEventListener("click", () => { stopped = !app.paused; away = false; app.paused ? roll() : app.pause(); });
 
@@ -37,6 +40,7 @@
       new IntersectionObserver((seen) => {
         const here = seen[seen.length - 1].intersectionRatio >= 0.5;
         if (!here && !app.paused) { away = true; app.pause(); }
+        else if (seen[seen.length - 1].intersectionRatio === 0 && app.ended) { away = true; app.currentTime = 0; } /* rewound out of sight */
         else if (here && !stopped && app.paused && !app.ended && (away || !app.currentTime)) { away = false; roll(); }
       }, { threshold: [0, 0.5] }).observe(device.querySelector(".bezel"));
     });
