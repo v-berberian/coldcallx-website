@@ -260,7 +260,7 @@ body.site {
   box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.35);
 }
 
-/* 2.0 launch giveaway band. index.html keeps it hidden until the giveaway
+/* Giveaway band. index.html keeps it hidden until the giveaway
    worker says codes are left. Centred on a wash of the brand's two colours
    so it reads as an announcement, not as part of the hero. */
 .gift {
