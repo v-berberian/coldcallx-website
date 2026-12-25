@@ -91,6 +91,7 @@
           "Power dialing through the iPhone's own cellular line, no VoIP number",
           "Auto-call modes from manual one-tap to 0-second Rocket mode",
           "One-Tap Dialing: tapping Call starts the call right away",
+          "Optional calling from a Google Voice number you already have (beta)",
           "Say What Happened: say how the call went and the outcome, follow-up time and note are filled in for you to check and save",
           "CSV, Excel and Google Sheets lead import with auto-mapped columns, extra columns kept as custom lead fields, and call notes written back to your sheet",
           "One-tap call outcomes (No Answer, Voicemail, Wrong Number, Callback, Interested, Not Interested) with notes and last-called tracking",
@@ -185,7 +186,7 @@
           <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=page-auto-dialer-iphone&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store">
             <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" class="h-12 w-auto">
           </a>
-          <p class="text-sm text-[var(--muted)]">4.7★ on the App Store (91 ratings, checked December 11, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
+          <p class="text-sm text-[var(--muted)]">4.7★ on the App Store (96 ratings, checked December 25, 2026) &middot; $19.99 one-time &middot; No subscription &middot; Your leads never touch our servers</p>
         </div>
       </div>
 
@@ -208,7 +209,7 @@
         <p class="text-[var(--muted)] leading-relaxed mb-4">Most apps sold as an auto dialer for iPhone are VoIP clients. You create an account, they issue you a phone number, your voice travels as data through their servers, and you pay every month for the privilege, usually per seat, sometimes with per-minute charges layered on top. The dialer is really a front end for a phone network they own.</p>
         <p class="text-[var(--muted)] leading-relaxed mb-4">Cold Call X works the other way around. It doesn't operate a phone network and doesn't want to. It hands each number to the iPhone's native phone app, and the call goes out over your carrier's cellular line exactly as if you'd tapped the contact yourself. The app's job is everything around the call: the list, the queue, the call outcomes, the notes, the follow-up. That one architectural choice cascades:</p>
         <div class="space-y-3 text-[var(--muted)] leading-relaxed">
-          <p>• <strong class="text-[var(--ink)]">Your number is the caller ID.</strong> The one on your email signature, the one your callbacks come back to, the one people can look up and recognize, not a freshly issued VoIP line with no history behind it.</p>
+          <p>• <strong class="text-[var(--ink)]">Your number is the caller ID.</strong> The one on your email signature, the one your callbacks come back to, the one people can look up and recognize, not a freshly issued VoIP line with no history behind it. Prefer to call from a Google Voice number you already have? Since version 2.6 you can choose that instead (beta). It needs the Google Voice app and a shortcut you install once, Auto Call asks you to tap for each Google Voice call, and Google's own terms apply.</p>
           <p>• <strong class="text-[var(--ink)]">Call quality is whatever your carrier gives you.</strong> No jitter from café Wi-Fi, no half-second delay that has you talking over a prospect at the worst possible moment.</p>
           <p>• <strong class="text-[var(--ink)]">Callbacks and voicemail land where they always did.</strong> In your Phone app, on your device, without a second inbox to remember to check.</p>
           <p>• <strong class="text-[var(--ink)]">Nothing to provision, verify, or port.</strong> No account, no number setup, and nothing stranded if you stop using the app.</p>
@@ -230,13 +231,13 @@
           <p><strong class="text-[var(--ink)]">6. Dial the right leads at the right hour.</strong> Calling Hours only dials a lead during their own daytime, so you're not catching someone at dinner three states away; filter to uncalled leads to keep the pipeline moving, or shuffle the order when a stale list needs a fresh angle. Keep separate lists for separate campaigns and pin the ones you work daily.</p>
         </div>
         <p class="text-[var(--muted)] leading-relaxed mt-4">Lists, notes, call outcomes, and call history are stored on your iPhone, no account required, and they never reach Cold Call X servers. The optional Google Sheets, HubSpot, and Salesforce connections go directly between your iPhone and your own account. See the <a href="/privacy">Privacy Policy</a> for details.</p>
-        <p class="text-[var(--muted)] leading-relaxed mt-4">No list yet? The <a href="/call-list-app-iphone" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">app for calling a list of phone numbers on iPhone</a> page shows Find businesses to call (beta): pick an industry and an area and get a ready-made list of local businesses with phone numbers. It is free while in beta.</p>
+        <p class="text-[var(--muted)] leading-relaxed mt-4">No list yet? The <a href="/call-list-app-iphone" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">app for calling a list of phone numbers on iPhone</a> page shows Find businesses to call (beta, US only): pick an industry and an area and get a ready-made list of local businesses with phone numbers. It is free while in beta.</p>
       </div>
 
       <!-- Free intent -->
       <div class="section-card p-6 lg:p-12 mb-8">
         <h2 class="text-2xl font-bold text-[var(--ink)] mb-4">Looking for a free dialer for cold calling?</h2>
-        <p class="text-[var(--muted)] leading-relaxed mb-4">Let's be straight: Cold Call X isn't free. It's $19.99, once. But "free dialer for cold calling iPhone" is one of the most common ways people land here, so it's worth being specific about where the cost actually goes in the free options, because it rarely disappears; it just moves somewhere you notice later.</p>
+        <p class="text-[var(--muted)] leading-relaxed mb-4">Let's be straight: Cold Call X isn't free. It's $19.99, once. But plenty of people search for a free one, so it's worth being specific about where the cost actually goes in the free options, because it rarely disappears; it just moves somewhere you notice later.</p>
         <div class="space-y-3 text-[var(--muted)] leading-relaxed">
           <p>• <strong class="text-[var(--ink)]">Ad-supported dialers.</strong> An interstitial between calls is the worst possible interruption when you're trying to hold a rhythm, and the ad SDK that pays for the app is, by design, a data pipe pointed outward.</p>
           <p>• <strong class="text-[var(--ink)]">Free VoIP tiers.</strong> Usually a trial in disguise: a capped bundle of minutes, then per-minute or per-seat billing. The number is theirs, so leaving means telling every prospect you've changed numbers.</p>
@@ -315,7 +316,7 @@
         <p class="text-[var(--muted)] leading-relaxed mb-4">A one-line power dialer on your own number suits anyone whose day is a list, a phone, and a number they want prospects to recognize. That covers a lot of desks:</p>
         <div class="space-y-3 text-[var(--muted)] leading-relaxed">
           <p>• <strong class="text-[var(--ink)]">Real estate wholesalers, agents, and investors</strong> working skip-traced lists, FSBOs, and expireds, where one owner often carries three or four numbers. See the <a href="/real-estate" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">real estate cold calling</a> breakdown.</p>
-          <p>• <strong class="text-[var(--ink)]">Insurance producers</strong> running renewal, Medicare, and quote-request lists, where calling back from the same number you called from last week is half the battle. More on <a href="/insurance" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">dialing for insurance</a>.</p>
+          <p>• <strong class="text-[var(--ink)]">Insurance producers</strong> running renewal, quote-request, and aged-lead lists, where calling back from the same number you called from last week is half the battle. More on <a href="/insurance" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">dialing for insurance</a>.</p>
           <p>• <strong class="text-[var(--ink)]">Recruiters</strong> sourcing candidates, who need notes and callback times attached to a person rather than scattered across an ATS tab and a notebook. See <a href="/recruiters" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">Cold Call X for recruiters</a>.</p>
           <p>• <strong class="text-[var(--ink)]">SDRs, founders, solar and home-services reps</strong>, anyone doing their own prospecting without a call-center stack behind them. Deciding at the business level? See the <a href="/auto-dialer-small-business" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">auto dialer for small business</a> decision guide.</p>
         </div>
@@ -370,7 +371,7 @@
         <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=page-auto-dialer-iphone&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store" class="inline-flex items-center justify-center">
           <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" loading="lazy" class="h-12 sm:h-14 w-auto">
         </a>
-        <p class="text-sm text-[var(--muted)] mt-5">4.7★ on the App Store (91 ratings, checked December 11, 2026) &middot; $19.99 one-time &middot; No subscription</p>
+        <p class="text-sm text-[var(--muted)] mt-5">4.7★ on the App Store (96 ratings, checked December 25, 2026) &middot; $19.99 one-time &middot; No subscription</p>
       </div>
 
     </div>
