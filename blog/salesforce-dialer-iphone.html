@@ -74,7 +74,7 @@
           {
             "@type": "Question",
             "name": "Is there a Salesforce dialer app for iPhone?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cold Call X is a Salesforce dialer app for iPhone: it imports your Salesforce leads, contacts or a list view, dials them one call at a time from your own number through your own carrier, and logs each call outcome on the lead or contact as a completed call task, with your notes. It needs no add-on license, admin install or VoIP number. The Salesforce integration is in beta, and the app costs $19.99 once with no subscription." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cold Call X is a Salesforce dialer app for iPhone: it imports your Salesforce leads, contacts or a list view, dials them one call at a time from your own number through your own carrier, and logs each call outcome on the lead or contact as a completed call task, with your notes. It needs no dialer license and no VoIP number. If you're not a Salesforce admin, your admin has to allow the app once before you can sign in. The Salesforce integration is in beta, and the app costs $19.99 once with no subscription." }
           },
           {
             "@type": "Question",
@@ -84,7 +84,7 @@
           {
             "@type": "Question",
             "name": "Does Salesforce have a built-in dialer?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Not one that new customers can buy. Salesforce stopped selling new licenses for its add-on, Sales Dialer, with the Spring '26 release. Customers who already have it can renew for the time being, and Salesforce plans to retire it (Salesforce release notes, checked December 29, 2026). Cold Call X is a separate iPhone power dialer: it needs no add-on license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Not one that new customers can buy. Salesforce stopped selling new licenses for its add-on, Sales Dialer, with the Spring '26 release. Customers who already have it can renew for the time being, and Salesforce plans to retire it (Salesforce release notes, checked December 29, 2026). Cold Call X is a separate iPhone power dialer: it needs no dialer license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once." }
           },
           {
             "@type": "Question",
@@ -94,7 +94,12 @@
           {
             "@type": "Question",
             "name": "How do I set up a Salesforce dialer on my iPhone?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Install Cold Call X, choose Salesforce as the import source and approve access on Salesforce's own sign-in screen, pick leads or contacts and a list view, match the six call outcomes to your org's call results (and decide whether lead status should follow), then tap Call. The setup guide on this page walks through each step; no admin install or AppExchange package is needed." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Install Cold Call X, choose Salesforce as the import source and approve access on Salesforce's own sign-in screen, pick leads or contacts and a list view, match the six call outcomes to your org's call results (and decide whether lead status should follow), then tap Call. There is no AppExchange package to install, but if you're not a System Administrator, Salesforce blocks the sign-in until an admin allows the app. The setup guide on this page covers each step." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why won't Salesforce let me connect Cold Call X?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Usually for one of two reasons. Your admin hasn't allowed the app yet: since September 2025, Salesforce blocks an outside app for new users who aren't admins until an admin installs it in Setup, under Connected Apps OAuth Usage. Or your edition doesn't include API access: Professional Edition needs Salesforce's Web Services API add-on for it, and Group and Essentials can't add it." }
           },
           {
             "@type": "Question",
@@ -186,12 +191,20 @@
         <h2 id="setup">Salesforce dialer setup guide: six steps on your iPhone</h2>
         <ol>
           <li><strong>Get Cold Call X</strong> on your iPhone.</li>
-          <li><strong>Choose Salesforce as the import source</strong> and sign in with Salesforce. You approve access on Salesforce's own screen.</li>
+          <li><strong>Choose Salesforce as the import source</strong> and sign in with Salesforce. You approve access on Salesforce's own screen. If Salesforce blocks the sign-in, here is <a href="#before-you-connect">what your admin needs to do</a>.</li>
           <li><strong>Pick leads or contacts</strong>, then all records you can see, the ones you own, or a list view. A list view is the cleanest way to define a call block, because it's already how your org slices records.</li>
           <li><strong>Match outcomes</strong> to your org's call results, and decide whether lead status should follow.</li>
           <li><strong>Dial.</strong> Calls go out through the iPhone's phone app from your own number. Need to show a business number instead? Since version 2.6 you can call from a Google Voice number you already have (beta; <a href="/call-list-app-iphone#business-number">what it needs</a>). Calling Hours only dials leads during their own daytime.</li>
           <li><strong>Tap the outcome, add a note</strong>, and the task lands in Salesforce while the next lead is already on screen.</li>
         </ol>
+
+        <h2 id="before-you-connect">Before you buy: check that your Salesforce lets you connect</h2>
+        <p>Salesforce decides which outside apps can sign in. Two things to check on your account:</p>
+        <ul>
+          <li><strong>Your edition.</strong> Enterprise, Unlimited, Performance and Developer Edition include the access an outside app needs, which Salesforce calls API access. Professional Edition gets it only with Salesforce's Web Services API add-on, and Group and Essentials can't add it (<a href="https://help.salesforce.com/s/articleView?id=000385436&amp;type=1" rel="noopener" target="_blank">Salesforce: editions with API access</a>). Starter isn't on Salesforce's list, but it has connected in our own testing.</li>
+          <li><strong>An admin's OK.</strong> Since September 2025, Salesforce blocks an outside app for new users until an admin installs it (<a href="https://help.salesforce.com/s/articleView?id=005132365&amp;type=1" rel="noopener" target="_blank">Salesforce: connected app restrictions</a>). If you're a System Administrator, you can connect right away. If you're not, try to sign in once, then ask your admin to open <strong>Connected Apps OAuth Usage</strong> in Salesforce Setup, find Cold Call X and click <strong>Install</strong>. Your blocked attempt shows up on that page (<a href="https://help.salesforce.com/s/articleView?id=release-notes.rn_security_track_blocked_apps.htm&amp;release=260&amp;type=5" rel="noopener" target="_blank">Salesforce: denied attempts</a>).</li>
+        </ul>
+        <p>All of this was checked on Salesforce Help on December 29, 2026.</p>
 
         <h2>Where your Salesforce data goes</h2>
         <p>Salesforce's sign-in returns directly to the app, so <strong>no Cold Call X server is involved at any point</strong>: signing in, reading records, and logging calls and notes all go directly between your iPhone and Salesforce. The imported records are stored on your iPhone like any other list. Your Salesforce token is kept in the iPhone Keychain and excluded from backups; logging out in Settings removes it and asks Salesforce to revoke it, and an admin can also remove access under Connected Apps OAuth Usage in Setup. Details are in the <a href="/privacy">privacy policy</a>.</p>
@@ -210,7 +223,7 @@
               <tr><th scope="row">Where you dial</th><td class="hi">iPhone</td><td>Browser softphone, often with a mobile app</td></tr>
               <tr><th scope="row">Logged to Salesforce</th><td class="hi">Completed call task, notes, optional lead status</td><td>Call activity, often with recordings</td></tr>
               <tr><th scope="row">Recording, coaching, dashboards</th><td>No</td><td>Usually</td></tr>
-              <tr><th scope="row">Setup</th><td class="hi">Sign in on the phone</td><td>Usually an admin install and user licenses</td></tr>
+              <tr><th scope="row">Setup</th><td class="hi">Sign in on the phone, after a one-time OK from an admin</td><td>Usually an admin install and user licenses</td></tr>
             </tbody>
           </table>
         </div>
@@ -231,7 +244,7 @@
       <div class="space-y-4">
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Is there a Salesforce dialer app for iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
-          <p class="pt-4 text-[var(--muted)] leading-relaxed">Yes. Cold Call X is a Salesforce dialer app for iPhone: it imports your Salesforce leads, contacts or a list view, dials them one call at a time from your own number through your own carrier, and logs each call outcome on the lead or contact as a completed call task, with your notes. It needs no add-on license, admin install or VoIP number. The Salesforce integration is in beta, and the app costs $19.99 once with no subscription.</p>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Yes. Cold Call X is a Salesforce dialer app for iPhone: it imports your Salesforce leads, contacts or a list view, dials them one call at a time from your own number through your own carrier, and logs each call outcome on the lead or contact as a completed call task, with your notes. It needs no dialer license and no VoIP number. If you're not a Salesforce admin, your admin has to allow the app once before you can sign in. The Salesforce integration is in beta, and the app costs $19.99 once with no subscription.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Can I power dial Salesforce leads from my iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
@@ -239,7 +252,7 @@
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Does Salesforce have a built-in dialer?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
-          <p class="pt-4 text-[var(--muted)] leading-relaxed">Not one that new customers can buy. Salesforce stopped selling new licenses for its add-on, Sales Dialer, with the Spring '26 release. Customers who already have it can renew for the time being, and Salesforce plans to retire it (Salesforce release notes, checked December 29, 2026). Cold Call X is a separate iPhone power dialer: it needs no add-on license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once.</p>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Not one that new customers can buy. Salesforce stopped selling new licenses for its add-on, Sales Dialer, with the Spring '26 release. Customers who already have it can renew for the time being, and Salesforce plans to retire it (Salesforce release notes, checked December 29, 2026). Cold Call X is a separate iPhone power dialer: it needs no dialer license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Is Salesforce Sales Dialer being retired?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
@@ -247,7 +260,11 @@
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">How do I set up a Salesforce dialer on my iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
-          <p class="pt-4 text-[var(--muted)] leading-relaxed">Install Cold Call X, choose Salesforce as the import source and approve access on Salesforce's own sign-in screen, pick leads or contacts and a list view, match the six call outcomes to your org's call results (and decide whether lead status should follow), then tap Call. The setup guide on this page walks through each step; no admin install or AppExchange package is needed.</p>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Install Cold Call X, choose Salesforce as the import source and approve access on Salesforce's own sign-in screen, pick leads or contacts and a list view, match the six call outcomes to your org's call results (and decide whether lead status should follow), then tap Call. There is no AppExchange package to install, but if you're not a System Administrator, Salesforce blocks the sign-in until an admin allows the app. The setup guide on this page covers each step.</p>
+        </details>
+        <details class="neo-glass rounded-3xl px-6 py-5 group">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Why won't Salesforce let me connect Cold Call X?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Usually for one of two reasons. Your admin hasn't allowed the app yet: since September 2025, Salesforce blocks an outside app for new users who aren't admins until an admin installs it in Setup, under Connected Apps OAuth Usage. Or your edition doesn't include API access: Professional Edition needs Salesforce's Web Services API add-on for it, and Group and Essentials can't add it.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Which Salesforce records can I import?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
