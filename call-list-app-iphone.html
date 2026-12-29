@@ -112,7 +112,7 @@
           {
             "@type": "Question",
             "name": "What app can call through a list of phone numbers on iPhone?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Cold Call X. It is an iPhone app that imports a list of phone numbers from a CSV file, an Excel workbook, Google Sheets, HubSpot or Salesforce (beta) and calls through it one number at a time: tap Call, talk, tap what happened, and the next number is ready. Every call goes out through the iPhone's own phone app from your own number. It is a $19.99 one-time purchase on the US App Store, with no subscription." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Cold Call X. It is an iPhone app that imports a list of phone numbers from a CSV file, an Excel workbook, Google Sheets, HubSpot or Salesforce (beta) and calls through it one number at a time: tap Call, talk, tap what happened, and the next number is ready. Calls go out through the iPhone's own phone app from your own number. It is a $19.99 one-time purchase on the US App Store, with no subscription." }
           },
           {
             "@type": "Question",
@@ -127,7 +127,12 @@
           {
             "@type": "Question",
             "name": "Does it call the next number automatically?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It can. Turn on Auto Call and the next call starts after a countdown you choose, down to 0-second Rocket mode, or leave it off and tap to dial each number. Either way, iOS places every call through the system phone app, one at a time, with you on the line. No iPhone app can ring several numbers at once or call silently in the background." }
+            "acceptedAnswer": { "@type": "Answer", "text": "It can. Turn on Auto Call and the next call starts after a countdown you choose, down to 0-second Rocket mode, or leave it off and tap to dial each number. Either way, calls go out one at a time, with you on the line. No iPhone app can ring several numbers at once or call silently in the background." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I call a list from a business number?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Calls go out from the number on your iPhone, so if that's your business line, it's the number people see. Since version 2.6 you can also choose a Google Voice number you already have (beta). It needs the Google Voice app and a shortcut you install once, and with Auto Call on you tap to start each call. Check two things on Google's side first: its free plan is for personal use, with a single-user plan for small businesses from $10 a month, and it can pause your outgoing calls for 24 hours after many short calls in a row (both checked December 29, 2026). For a long list, your iPhone's own number is the safer choice." }
           },
           {
             "@type": "Question",
@@ -279,7 +284,7 @@
       <div class="section-card p-6 lg:p-12 mb-12" id="limits">
         <h2 class="text-2xl font-bold text-[var(--ink)] mb-4">What it doesn't do, and the rules that still apply</h2>
         <div class="space-y-3 text-[var(--muted)] leading-relaxed">
-          <p>• <strong class="text-[var(--ink)]">One call at a time.</strong> iOS doesn't let any app place calls silently in the background, so Cold Call X never rings several numbers at once. Every call goes through the iPhone's phone app with you on the line.</p>
+          <p>• <strong class="text-[var(--ink)]">One call at a time.</strong> iOS doesn't let any app place calls silently in the background, so Cold Call X never rings several numbers at once. You're on the line for every call.</p>
           <p>• <strong class="text-[var(--ink)]">Only your own list.</strong> Cold Call X never generates or guesses phone numbers. It calls only the numbers you imported, or the businesses you added with <a href="#find-businesses" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">Find businesses to call</a>, which come from published listings.</p>
           <p>• <strong class="text-[var(--ink)]">Your own Do Not Call list, not the national one.</strong> Anyone you add is blocked across every list and future import, but the app doesn't check national registries such as the US National Do Not Call Registry. In the US, sales calls to consumers must skip registered numbers unless an exemption applies (<a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200" target="_blank" rel="noopener noreferrer" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">47 CFR 64.1200(c)(2)</a>), and calls to homes are limited to 8 a.m. to 9 p.m. in the called person's time zone (64.1200(c)(1)).</p>
         </div>
@@ -291,7 +296,7 @@
       <div class="space-y-4 mb-12">
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">What app can call through a list of phone numbers on iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
-          <p class="pt-4 text-[var(--muted)] leading-relaxed">Cold Call X. It is an iPhone app that imports a list of phone numbers from a CSV file, an Excel workbook, Google Sheets, HubSpot or Salesforce (beta) and calls through it one number at a time: tap Call, talk, tap what happened, and the next number is ready. Every call goes out through the iPhone's own phone app from your own number. It is a $19.99 one-time purchase on the US App Store, with no subscription.</p>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Cold Call X. It is an iPhone app that imports a list of phone numbers from a CSV file, an Excel workbook, Google Sheets, HubSpot or Salesforce (beta) and calls through it one number at a time: tap Call, talk, tap what happened, and the next number is ready. Calls go out through the iPhone's own phone app from your own number. It is a $19.99 one-time purchase on the US App Store, with no subscription.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">How do I call a list of phone numbers on my iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
@@ -303,7 +308,11 @@
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Does it call the next number automatically?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
-          <p class="pt-4 text-[var(--muted)] leading-relaxed">It can. Turn on Auto Call and the next call starts after a countdown you choose, down to 0-second Rocket mode, or leave it off and tap to dial each number. Either way, iOS places every call through the system phone app, one at a time, with you on the line. No iPhone app can ring several numbers at once or call silently in the background.</p>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">It can. Turn on Auto Call and the next call starts after a countdown you choose, down to 0-second Rocket mode, or leave it off and tap to dial each number. Either way, calls go out one at a time, with you on the line. No iPhone app can ring several numbers at once or call silently in the background.</p>
+        </details>
+        <details class="neo-glass rounded-3xl px-6 py-5 group" id="business-number">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Can I call a list from a business number?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Yes. Calls go out from the number on your iPhone, so if that's your business line, it's the number people see. Since version 2.6 you can also choose a Google Voice number you already have (beta). It needs the Google Voice app and a shortcut you install once, and with Auto Call on you tap to start each call. Check two things on Google's side first: <a href="https://support.google.com/voice/answer/9249103" target="_blank" rel="noopener noreferrer" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">its free plan is for personal use</a>, with a single-user plan for small businesses from $10 a month, and <a href="https://knowledge.workspace.google.com/admin/voice/voice-connectivity-requirements" target="_blank" rel="noopener noreferrer" class="underline decoration-blue-400/60 underline-offset-2 hover:text-[var(--ink)] transition-colors">it can pause your outgoing calls for 24 hours</a> after many short calls in a row (both checked December 29, 2026). For a long list, your iPhone's own number is the safer choice.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Will the numbers be added to my iPhone contacts?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
