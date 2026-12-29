@@ -53,7 +53,7 @@
         "description": "How to power dial Salesforce leads and contacts from an iPhone on your own number, and what gets logged in Salesforce.",
         "image": "https://coldcallx.app/logo.png",
         "datePublished": "2026-09-25",
-        "dateModified": "2026-12-28",
+        "dateModified": "2026-12-29",
         "author":{"@type":"Person","name":"Vadym Berberian"},
         "publisher": { "@id": "https://coldcallx.app/#organization" },
         "mainEntityOfPage": "https://coldcallx.app/blog/salesforce-dialer-iphone",
@@ -84,7 +84,12 @@
           {
             "@type": "Question",
             "name": "Does Salesforce have a built-in dialer?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Salesforce sells Sales Dialer as a paid add-on to Sales Cloud, starting at $5 per user per month billed annually, with click-to-dial and automatic call logging (Salesforce add-ons pricing page, checked November 19, 2026). Cold Call X is a separate iPhone power dialer: it needs no add-on license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, but it is scheduled for retirement. Salesforce sells Sales Dialer as a paid add-on to Sales Cloud, starting at $5 per user per month billed annually, with click-to-dial and automatic call logging, and its help page says no new features are being added (both checked December 29, 2026). Cold Call X is a separate iPhone power dialer: it needs no add-on license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Salesforce Sales Dialer being retired?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Salesforce's help page for Sales Dialer says it is scheduled for retirement and that no new features or enhancements are being added. Salesforce's list of active retirements, updated December 18, 2026, doesn't show an end date for it yet. Cold Call X works without Sales Dialer: it signs in to Salesforce directly from your iPhone and logs each call outcome as a completed call task." }
           },
           {
             "@type": "Question",
@@ -141,7 +146,7 @@
       <article class="article article-card p-7 sm:p-10">
         <p class="text-lg">Most Salesforce dialers assume you sit at a desk: a softphone in the browser, a VoIP number, a seat license. Plenty of people who live in Salesforce do their calling somewhere else, in the car between meetings, from a job site, on the phone they already carry. <strong>Cold Call X brings the call list to that phone</strong>: it imports your Salesforce leads or contacts, dials them from your own number, and logs every outcome back as a completed call task.</p>
 
-        <div class="callout" id="salesforce-dialer-app"><strong>Short answer:</strong> Yes, there is a <strong>Salesforce dialer app for iPhone</strong>: <strong>Cold Call X</strong> imports the Salesforce leads, contacts or list view you pick, dials them one call at a time from your own number, and logs each outcome on the record as a completed call task with your notes, for $19.99 once with no subscription (Salesforce sync is in beta). Calls go through your own carrier, and the next record is ready when a call ends. Salesforce's own Sales Dialer is a paid add-on, starting at $5 per user per month billed annually, with click-to-dial and automatic logging (<a href="https://www.salesforce.com/sales/pricing/add-ons/" rel="noopener" target="_blank">Salesforce add-ons pricing</a>, checked November 19, 2026). The same setup exists as a <a href="/blog/hubspot-dialer-iphone">HubSpot power dialer for iPhone</a> and for <a href="/blog/google-sheets-dialer">calling a Google Sheet from your iPhone</a>.</div>
+        <div class="callout" id="salesforce-dialer-app"><strong>Short answer:</strong> Yes, there is a <strong>Salesforce dialer app for iPhone</strong>: <strong>Cold Call X</strong> imports the Salesforce leads, contacts or list view you pick, dials them one call at a time from your own number, and logs each outcome on the record as a completed call task with your notes, for $19.99 once with no subscription (Salesforce sync is in beta). Calls go through your own carrier, and the next record is ready when a call ends. Salesforce's own Sales Dialer is a paid add-on, from $5 per user per month billed annually, and Salesforce says it is <strong>scheduled for retirement</strong>, with no new features being added (<a href="https://www.salesforce.com/sales/pricing/add-ons/" rel="noopener" target="_blank">add-ons pricing</a> and <a href="https://help.salesforce.com/s/articleView?id=sales.voice_dialer.htm&amp;type=5" rel="noopener" target="_blank">Salesforce Help</a>, checked December 29, 2026). The same setup exists as a <a href="/blog/hubspot-dialer-iphone">HubSpot power dialer for iPhone</a> and for <a href="/blog/google-sheets-dialer">calling a Google Sheet from your iPhone</a>.</div>
 
         <h2>What it does, in one minute</h2>
         <ul>
@@ -234,7 +239,11 @@
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Does Salesforce have a built-in dialer?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
-          <p class="pt-4 text-[var(--muted)] leading-relaxed">Salesforce sells Sales Dialer as a paid add-on to Sales Cloud, starting at $5 per user per month billed annually, with click-to-dial and automatic call logging (Salesforce add-ons pricing page, checked November 19, 2026). Cold Call X is a separate iPhone power dialer: it needs no add-on license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once.</p>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Yes, but it is scheduled for retirement. Salesforce sells Sales Dialer as a paid add-on to Sales Cloud, starting at $5 per user per month billed annually, with click-to-dial and automatic call logging, and its help page says no new features are being added (both checked December 29, 2026). Cold Call X is a separate iPhone power dialer: it needs no add-on license, calls go through your own carrier from your own number, the next record is ready when a call ends, and each outcome is still logged on the lead or contact as a completed call task. $19.99 once.</p>
+        </details>
+        <details class="neo-glass rounded-3xl px-6 py-5 group">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">Is Salesforce Sales Dialer being retired?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
+          <p class="pt-4 text-[var(--muted)] leading-relaxed">Yes. Salesforce's help page for Sales Dialer says it is scheduled for retirement and that no new features or enhancements are being added. Salesforce's list of active retirements, updated December 18, 2026, doesn't show an end date for it yet. Cold Call X works without Sales Dialer: it signs in to Salesforce directly from your iPhone and logs each call outcome as a completed call task.</p>
         </details>
         <details class="neo-glass rounded-3xl px-6 py-5 group">
           <summary class="cursor-pointer flex items-center justify-between gap-4 text-lg font-semibold text-[var(--ink)]">How do I set up a Salesforce dialer on my iPhone?<span class="text-[var(--muted)] text-2xl leading-none transition-transform duration-300 group-open:rotate-45">+</span></summary>
@@ -261,7 +270,7 @@
       <!-- CTA -->
       <div class="article-card p-8 lg:p-12 text-center mt-12">
         <h2 class="text-3xl font-black tracking-tight mb-4">Work your Salesforce leads from your iPhone</h2>
-        <p class="text-lg text-[var(--muted)] font-light max-w-2xl mx-auto leading-relaxed mb-7">Import leads or contacts, dial from your own number, and log every outcome as a completed call task. 4.7★ on the App Store (96 ratings, checked December 28, 2026).</p>
+        <p class="text-lg text-[var(--muted)] font-light max-w-2xl mx-auto leading-relaxed mb-7">Import leads or contacts, dial from your own number, and log every outcome as a completed call task. 4.7★ on the App Store (96 ratings, checked December 29, 2026).</p>
         <a href="https://apps.apple.com/us/app/cold-call-x/id6751245004?uo=2&ct=blog-salesforce-dialer-iphone&pt=128076300&mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download Cold Call X on the App Store" class="inline-flex items-center justify-center">
           <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download Cold Call X on the App Store" loading="lazy" class="h-12 sm:h-14 w-auto">
         </a>
